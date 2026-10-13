@@ -5,10 +5,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 // Import Pages
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
+import SarthiAiCaseStudy from './pages/SarthiAiCaseStudy';
 import Playground from './pages/Playground';
 
 // Import Components
 import Navbar from './components/Navbar';
+import PageLoader from './components/PageLoader';
 
 import { DemoOne } from './components/ui/demo';
 
@@ -32,6 +34,9 @@ function AnimatedRoutes() {
             </motion.div>
           } 
         />
+        <Route path="/project/sarthi-ai" element={<SarthiAiCaseStudy />} />
+        <Route path="/case-study/sarthi-ai" element={<SarthiAiCaseStudy />} />
+        <Route path="/sarthi-ai" element={<SarthiAiCaseStudy />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/demo" element={<DemoOne />} />
@@ -41,8 +46,11 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const [loaderFinished, setLoaderFinished] = React.useState(false);
+
   return (
     <Router>
+      {!loaderFinished && <PageLoader onComplete={() => setLoaderFinished(true)} />}
       <div style={styles.appWrapper}>
         <Navbar />
         <AnimatedRoutes />
@@ -57,7 +65,8 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     position: 'relative',
-    background: 'var(--bg-primary)',
-    overflowX: 'hidden'
+    background: '#FFFFFF', // Same uniform background as the content column
+    overflowX: 'hidden',
   }
 };
+

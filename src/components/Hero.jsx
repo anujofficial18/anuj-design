@@ -1,347 +1,266 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShaderAnimation } from './ui/shader-animation';
+import anujPhoto from '../assets/Anuj.png';
+import BlueHourGradient from './BlueHourGradient';
 
+// ─── Main Hero Component ──────────────────────────────────────────────────────
 export default function Hero() {
-  const avatarTools = [
-    {
-      name: 'Figma',
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 38 57" fill="none">
-          <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38H19V28.5Z" fill="#0ACF83"/>
-          <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#1ABCFE"/>
-          <path d="M0 28.5C0 23.2533 4.25329 19 9.5 19H19V38H9.5C4.25329 38 0 33.7467 0 28.5Z" fill="#A259FF"/>
-          <path d="M0 9.5C0 4.25329 4.25329 0 9.5 0H19V19H9.5C4.25329 19 0 14.7467 0 9.5Z" fill="#F24E1E"/>
-          <path d="M19 0H28.5C33.7467 0 38 4.25329 38 9.5C38 14.7467 33.7467 19 28.5 19H19V0Z" fill="#FF7262"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Claude',
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#D97757">
-          <path d="M12 2a1.2 1.2 0 0 1 1.2 1.2v4.8l3.4-3.4a1.2 1.2 0 0 1 1.7 1.7L14.9 9.7h4.8a1.2 1.2 0 0 1 0 2.4h-4.8l3.4 3.4a1.2 1.2 0 0 1-1.7 1.7l-3.4-3.4v4.8a1.2 1.2 0 0 1-2.4 0v-4.8l-3.4 3.4a1.2 1.2 0 0 1-1.7-1.7l3.4-3.4H4.3a1.2 1.2 0 0 1 0-2.4h4.8L5.7 6.3a1.2 1.2 0 0 1 1.7-1.7l3.4 3.4V3.2A1.2 1.2 0 0 1 12 2z"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Cursor',
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#4361EE"/>
-          <path d="M7 14.5l2.5-2-2.5-2" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M11.5 15.5h3" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Linear',
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <defs>
-            <linearGradient id="rainbowArchGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2563EB" />
-              <stop offset="25%" stopColor="#06B6D4" />
-              <stop offset="50%" stopColor="#10B981" />
-              <stop offset="75%" stopColor="#F59E0B" />
-              <stop offset="100%" stopColor="#EF4444" />
-            </linearGradient>
-          </defs>
-          <path d="M3.5 20c1.5-8.5 5.5-14.5 8.5-14.5s7 6 8.5 14.5" stroke="url(#rainbowArchGrad)" strokeWidth="4.5" strokeLinecap="round"/>
-          <path d="M7 20c1-5.5 3-9.5 5-9.5s4 4 5 9.5" stroke="url(#rainbowArchGrad)" strokeWidth="2.8" strokeLinecap="round" strokeOpacity="0.85"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Framer',
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#000000">
-          <path d="M12 0H4V8H12V0ZM4 8H12L20 16H4V8ZM12 16V24L4 16H12Z"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Security',
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <defs>
-            <linearGradient id="silverShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF"/>
-              <stop offset="45%" stopColor="#E2E8F0"/>
-              <stop offset="80%" stopColor="#94A3B8"/>
-              <stop offset="100%" stopColor="#64748B"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 2.5L4.5 5.8v6c0 5.2 3.2 10.1 7.5 11.7 4.3-1.6 7.5-6.5 7.5-11.7v-6L12 2.5z" fill="url(#silverShieldGrad)" stroke="#64748B" strokeWidth="0.8"/>
-          <path d="M12 3.5L5.5 6.2v5.6c0 4.5 2.8 8.8 6.5 10.1V3.5z" fill="#FFFFFF" fillOpacity="0.5"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'Webflow',
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" strokeWidth="1.9">
-          <circle cx="12" cy="12" r="9.5"/>
-          <ellipse cx="12" cy="12" rx="4.5" ry="9.5"/>
-          <line x1="2.5" y1="12" x2="21.5" y2="12"/>
-        </svg>
-      ),
-    },
-    {
-      name: 'ElevenLabs',
-      icon: (
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-          <rect width="28" height="28" rx="8" fill="#111113"/>
-          <path d="M7 14v0M10.5 9.5v9M14 6v16M17.5 9.5v9M21 14v0" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <section id="home" style={styles.heroSection}>
-      
-      {/* Ambient Shader Animation Background Wrapper */}
-      <div style={styles.backgroundWrapper}>
-        <ShaderAnimation />
-        <div style={styles.backgroundOverlay}></div>
-      </div>
+    <>
+      <section id="home" style={styles.heroSection}>
+        {/* Animated FeralUI "Blue hour" gradient background */}
+        <BlueHourGradient style={styles.heroGradient} />
 
-      {/* Main Grid: Floats Above Background */}
-      <div className="grid-container" style={styles.heroGrid}>
-        
-        {/* Left Side: Headline (Anuj Joshi Personal Brand Positioning) */}
-        <motion.div 
-          style={styles.heroLeft}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <motion.h1
-            className="hero-headline"
-            style={styles.headline}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Designing <span style={styles.serifHighlight}>AI-native</span> fintech experiences with intention, <span style={styles.serifHighlight}>not decoration</span>
-          </motion.h1>
+        {/* ── HERO CONTENT ── */}
+        <div style={styles.heroContainer} className="hero-container-flex">
 
-          <motion.p 
-            style={styles.subtext}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          >
-            I am <span style={styles.highlight}>Anuj Joshi</span>, a Product Designer & <span style={styles.highlight}>Fintech & SaaS UX Specialist</span>. With 3+ years of experience, I transform complex financial products and AI-driven platforms into intuitive, high-converting interfaces that drive measurable business outcomes.
-          </motion.p>
-
-          {/* Overlapping Circular Avatar Tool Stack */}
-          <motion.div 
-            style={styles.avatarStackWrapper}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="hero-tool-stack-container">
-              {avatarTools.map((tool, idx) => (
-                <div key={idx} className="hero-tool-avatar-circle" title={tool.name}>
-                  {tool.icon}
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Right Side: Interactive Draggable Polaroid Photo (Commented out for now) */}
-        {/* <div style={styles.heroRight}>
+          {/* ── LEFT COLUMN: Text Content ── */}
           <motion.div
-            style={styles.polaroidContainer}
-            drag
-            dragConstraints={{ top: -10, left: -10, right: 10, bottom: 10 }}
-            dragElastic={0.4}
-            whileDrag={{ scale: 1.05, zIndex: 100 }}
-            initial={{ opacity: 0, y: 30, rotate: 0 }}
-            animate={{ 
-              opacity: 1, 
-              y: 0, 
-              rotate: 3.5,
-              transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }
-            }}
-            whileHover={{ 
-              rotate: -1, 
-              scale: 1.02,
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.08)'
-            }}
+            style={styles.leftCol}
+            className="hero-left-col"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div style={styles.polaroidFrame}>
-              <div style={styles.photoWrapper}>
-                <img 
-                  src={designerProfile} 
-                  alt="Product Designer Portrait" 
-                  style={styles.profilePhoto} 
-                  draggable="false"
-                />
-              </div>
-              <div style={styles.captionWrapper}>
-                <p style={styles.caption}>
-                  Current at Pixela UI/UX design studio <span style={styles.star}>✦</span>
-                </p>
+            {/* H1 Headline */}
+            <motion.h1
+              style={styles.headline}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Designing{' '}
+              <span style={styles.italicAccent}>AI-native</span>{' '}
+              fintech experiences with intention,{' '}
+              <span style={styles.italicAccent}>not decoration.</span>
+            </motion.h1>
+
+            {/* Bio without tags */}
+            <motion.p
+              style={styles.bio}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            >
+              I'm Anuj Joshi, a product designer with 3+ years shipping high-stakes interfaces at{' '}
+              <span style={styles.companyHighlight}>Pixela Studio</span>{' '}
+              and{' '}
+              <span style={styles.companyHighlight}>Codiotic</span>.
+              I've designed the{' '}
+              <span style={styles.companyHighlight}>Sarthi AI</span>{' '}
+              trade assistant, mutual fund onboarding platforms, and enterprise SaaS systems serving{' '}
+              <span style={styles.companyHighlight}>10,000+ active traders</span>.
+            </motion.p>
+
+            {/* Action Row */}
+            <motion.div
+              style={styles.ctaRow}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <a
+                href="/Anuj_Joshi_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={styles.ctaLight}
+                className="hero-cta-light"
+              >
+                <span>Download résumé</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* ── RIGHT COLUMN: Kishan-style Framed Portrait Card with Signature ── */}
+          <motion.div
+            style={styles.rightCol}
+            className="hero-right-col"
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div style={styles.photoCard} className="hero-photo-card">
+              <img
+                src={anujPhoto}
+                alt="Anuj Joshi — Product Designer"
+                style={styles.photoImg}
+                draggable="false"
+              />
+              {/* Elegant handwritten script signature overlay */}
+              <div style={styles.signatureOverlay} aria-hidden="true">
+                <span style={styles.signatureText}>Anuj Joshi</span>
+                <svg
+                  style={styles.signatureFlourish}
+                  viewBox="0 0 160 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M 6 13 C 36 6, 95 4, 154 11 C 122 17, 72 17, 44 15"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeOpacity="0.9"
+                  />
+                </svg>
               </div>
             </div>
           </motion.div>
-        </div> */}
 
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }
 
 const styles = {
   heroSection: {
-    flex: 1,
+    position: 'relative',
     width: '100%',
-    paddingTop: '80px',
-    paddingBottom: '20px',
-    background: 'var(--bg-primary)',
+    minHeight: 'calc(100vh - 4vw)',
+    background: '#22265E',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
     overflow: 'hidden',
     boxSizing: 'border-box',
+    paddingTop: '96px',
+    paddingBottom: '48px',
   },
-  backgroundWrapper: {
+  heroGradient: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 1,
-    overflow: 'hidden',
+    inset: 0,
+    zIndex: 0,
     pointerEvents: 'none',
   },
-  backgroundOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: 'radial-gradient(circle at center, rgba(246, 245, 243, 0.05) 0%, rgba(246, 245, 243, 0.65) 100%)',
-    zIndex: 3,
+  heroContainer: {
+    position: 'relative',
+    zIndex: 2,
+    width: '100%',
+    maxWidth: '1280px',
+    margin: '0 auto',
+    padding: '0 48px',
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr) 390px',
+    gap: '48px',
+    alignItems: 'center',
+    boxSizing: 'border-box',
   },
-  heroGrid: {
+  leftCol: {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-    zIndex: 10,
-    width: '100%',
-  },
-  heroLeft: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    textAlign: 'center',
-    gap: '20px',
-    position: 'relative',
-    zIndex: 11,
-    maxWidth: '850px',
-  },
-  subtext: {
-    fontSize: '1.1rem',
-    lineHeight: '1.65',
-    color: 'var(--text-secondary)',
-    maxWidth: '620px',
-    fontFamily: 'var(--font-family-body)',
-    margin: 0,
-    textAlign: 'center',
-  },
-  highlight: {
-    color: 'var(--text-primary)',
-    fontWeight: '600',
-  },
-  avatarStackWrapper: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: '20px',
-    marginBottom: '8px',
-    width: '100%',
+    gap: '28px',
+    maxWidth: '680px',
   },
   headline: {
-    fontSize: 'clamp(2.5rem, 5.2vw, 4.4rem)',
-    lineHeight: '1.05',
-    color: 'var(--text-primary)',
-    fontWeight: '400',
-    fontFamily: "'TASA Orbiter', var(--font-family-heading)",
-    maxWidth: '850px',
-    letterSpacing: '-0.01em',
-    textAlign: 'center',
+    fontSize: 'clamp(2.1rem, 3.4vw, 3.1rem)',
+    lineHeight: 1.15,
+    fontWeight: '550',
+    color: '#FFFFFF',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.025em',
+    margin: 0,
   },
-  serifHighlight: {
-    fontFamily: "'Instrument Serif', Georgia, serif",
+  italicAccent: {
     fontStyle: 'italic',
+    fontWeight: '550',
+    color: '#E4E9FA',
+  },
+  bio: {
+    fontSize: 'clamp(1.04rem, 1.28vw, 1.14rem)',
+    lineHeight: 1.7,
+    color: 'rgba(235, 240, 255, 0.9)',
+    margin: 0,
+    fontFamily: "var(--font-family-body)",
     fontWeight: '400',
-    fontSize: '1.08em',
+    maxWidth: '640px',
+  },
+  companyHighlight: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+  },
+  ctaRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '14px',
+    alignItems: 'center',
+    marginTop: '6px',
+  },
+  ctaLight: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    padding: '12px 24px',
+    background: '#FFFFFF',
+    color: '#1B1E4A',
+    borderRadius: '100px',
+    fontSize: '0.86rem',
+    fontWeight: '600',
+    fontFamily: "var(--font-family-heading)",
+    textDecoration: 'none',
     letterSpacing: '-0.01em',
+    boxShadow: '0 8px 20px -4px rgba(0,0,0,0.25)',
+    transition: 'all 0.2s ease',
   },
-  headlineItalic: {
-    fontStyle: 'italic',
-    fontFamily: 'var(--font-family-serif)',
-  },
-  heroRight: {
+  rightCol: {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'relative',
-    perspective: 1000,
-    zIndex: 11,
-  },
-  polaroidContainer: {
-    cursor: 'grab',
-  },
-  polaroidFrame: {
-    background: 'var(--card-white)',
-    padding: '16px 16px 24px 16px',
-    borderRadius: '16px',
-    boxShadow: '0 12px 32px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02)',
-    border: '1px solid var(--border-light)',
-    width: '320px',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
-    userSelect: 'none',
-  },
-  photoWrapper: {
     width: '100%',
-    height: '280px',
-    borderRadius: '8px',
-    overflow: 'hidden',
-    background: '#f2f0ef',
   },
-  profilePhoto: {
+  photoCard: {
+    position: 'relative',
+    width: '100%',
+    maxWidth: '390px',
+    aspectRatio: '4 / 4.9',
+    borderRadius: '26px',
+    overflow: 'hidden',
+    boxShadow: '0 24px 60px -12px rgba(10, 14, 45, 0.5), 0 8px 24px -6px rgba(10, 14, 45, 0.3)',
+    border: '1px solid rgba(255, 255, 255, 0.14)',
+    background: '#2B2520',
+  },
+  photoImg: {
+    display: 'block',
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    objectPosition: 'center top',
+    objectPosition: 'center 20%',
+    userSelect: 'none',
   },
-  captionWrapper: {
+  signatureOverlay: {
+    position: 'absolute',
+    bottom: '22px',
+    left: '24px',
     display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: '4px',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    userSelect: 'none',
+    pointerEvents: 'none',
+    transform: 'rotate(-5deg)',
+    transformOrigin: 'bottom left',
+    zIndex: 3,
   },
-  caption: {
-    fontFamily: 'var(--font-family-heading)',
-    fontSize: '0.85rem',
-    fontWeight: '500',
-    color: 'var(--text-secondary)',
-    textAlign: 'center',
+  signatureText: {
+    color: '#FFFFFF',
+    fontFamily: "'Alex Brush', 'Caveat', cursive",
+    fontSize: '2.8rem',
+    fontWeight: '400',
+    lineHeight: 0.9,
+    letterSpacing: '0.02em',
+    textShadow: '0 2px 14px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.9)',
+    filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))',
   },
-  star: {
-    color: 'var(--state-joy)',
-    marginLeft: '2px',
+  signatureFlourish: {
+    width: '135px',
+    height: '16px',
+    marginTop: '-4px',
+    marginLeft: '6px',
+    filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))',
   },
 };

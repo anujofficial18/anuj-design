@@ -359,7 +359,7 @@ const styles = {
   fullWidthTitle: {
     fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)',
     fontWeight: '400',
-    fontFamily: "'TASA Orbiter', var(--font-family-heading)",
+    fontFamily: "var(--font-family-heading)",
     color: '#0e0e0f',
     lineHeight: '1.18',
     letterSpacing: '-0.02em',
@@ -415,11 +415,6 @@ const styles = {
     fontSize: '0.75rem',
     fontWeight: '600',
     color: '#2F3437',
-  },
-  yearTagMuted: {
-    fontSize: '0.75rem',
-    color: '#929296',
-    fontWeight: '400',
   },
 };
 

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ZoomIn, ArrowUpRight } from 'lucide-react';
 
 // Import All Real High-Fidelity UI Design Work Assets
 import img1 from '../assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
@@ -36,57 +35,39 @@ export default function DesignShowcase() {
     { id: 'df-13', image: img13, title: 'Multi-Device Responsive Suite', category: 'Responsive UI' },
   ];
 
-  // Duplicate for seamless 100% infinite marquee loop
+  // Duplicate for seamless infinite auto-scroll reel
   const marqueeFrames = [...designFrames, ...designFrames];
 
   return (
     <section id="designs" style={styles.section}>
-      {/* Section Header */}
-      <div className="grid-container" style={styles.headerContainer}>
-        <div style={styles.headerContent}>
-          <span style={styles.tag}>Archive & Explorations</span>
-          <h2 style={styles.title}>
-            All <span style={styles.serifHighlight}>Designs</span>
-          </h2>
-          <p style={styles.subtitle}>
-            A continuous gallery of production interfaces, design system components, and product frames.
-          </p>
-        </div>
+
+      {/* Section Header — Title only, zero muted text */}
+      <div style={styles.headerContainer}>
+        <motion.div
+          style={styles.headerInner}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 style={styles.title}>Design Archive</h2>
+        </motion.div>
       </div>
 
-      {/* Horizontally Aligned Auto-Scrolling Track */}
-      <div className="designs-reel-wrapper" style={styles.reelWrapper}>
+      {/* ── Continuous Infinite Auto-Scroll Reel ── */}
+      <div style={styles.reelOuter} className="designs-reel-wrapper">
         <div className="designs-reel-track">
           {marqueeFrames.map((frame, idx) => (
-            <div
+            <FrameCard
               key={`${frame.id}-${idx}`}
-              className="design-frame-card"
+              frame={frame}
               onClick={() => setActiveArtwork(frame)}
-              style={styles.frameCard}
-            >
-              <div style={styles.imageContainer}>
-                <img
-                  src={frame.image}
-                  alt={frame.title}
-                  style={styles.frameImage}
-                  loading="lazy"
-                />
-                <div className="design-frame-overlay" style={styles.cardOverlay}>
-                  <div style={styles.overlayContent}>
-                    <span style={styles.cardCategory}>{frame.category}</span>
-                    <span style={styles.cardTitle}>{frame.title}</span>
-                  </div>
-                  <div style={styles.zoomBadge}>
-                    <ZoomIn size={16} color="#FFFFFF" />
-                  </div>
-                </div>
-              </div>
-            </div>
+            />
           ))}
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Fullscreen Lightbox */}
       <AnimatePresence>
         {activeArtwork && (
           <motion.div
@@ -98,9 +79,9 @@ export default function DesignShowcase() {
           >
             <motion.div
               style={styles.lightboxContent}
-              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              initial={{ scale: 0.93, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.94, opacity: 0, y: 16 }}
+              exit={{ scale: 0.94, opacity: 0, y: 12 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -109,22 +90,19 @@ export default function DesignShowcase() {
                 onClick={() => setActiveArtwork(null)}
                 aria-label="Close"
               >
-                <X size={20} />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
               </button>
-
-              <div style={styles.lightboxImageWrapper}>
+              <div style={styles.lightboxImgWrap}>
                 <img
                   src={activeArtwork.image}
                   alt={activeArtwork.title}
-                  style={styles.lightboxImage}
+                  style={styles.lightboxImg}
                 />
               </div>
-
               <div style={styles.lightboxFooter}>
-                <div>
-                  <span style={styles.lightboxCategory}>{activeArtwork.category}</span>
-                  <h3 style={styles.lightboxTitle}>{activeArtwork.title}</h3>
-                </div>
+                <h3 style={styles.lbTitle}>{activeArtwork.title}</h3>
               </div>
             </motion.div>
           </motion.div>
@@ -134,222 +112,244 @@ export default function DesignShowcase() {
   );
 }
 
+// ─── Individual Frame Card ─────────────────────────────────────────────────
+function FrameCard({ frame, onClick }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      style={styles.frameCard}
+      onClick={onClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="design-frame-card"
+    >
+      {/* Image Wrap */}
+      <div style={styles.frameImgWrap}>
+        <img
+          src={frame.image}
+          alt={frame.title}
+          style={{
+            ...styles.frameImg,
+            transform: hovered ? 'scale(1.035)' : 'scale(1)',
+          }}
+          loading="lazy"
+          draggable="false"
+        />
+
+        {/* Hover overlay — slides up from bottom */}
+        <div
+          style={{
+            ...styles.frameOverlay,
+            opacity: hovered ? 1 : 0,
+            transition: 'opacity 0.22s ease',
+          }}
+          className="design-frame-overlay"
+        >
+          <div style={styles.overlayInner}>
+            <span style={styles.frameTitleLabel}>{frame.title}</span>
+          </div>
+          <div style={styles.zoomCircle}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Clean Title Only (Zero muted text) */}
+      <div style={styles.frameMeta}>
+        <span style={styles.frameMetaTitle}>{frame.title}</span>
+      </div>
+    </div>
+  );
+}
+
 const styles = {
   section: {
     width: '100%',
-    paddingTop: 'clamp(80px, 10vh, 120px)',
-    paddingBottom: 0,
-    backgroundColor: '#FFFFFF',
-    borderTop: '1px solid #EBECEF',
-    borderBottom: '1px solid #EBECEF',
+    paddingTop: 'clamp(70px, 8vh, 90px)',
+    paddingBottom: 'clamp(70px, 8vh, 90px)',
+    background: '#FFFFFF',
+    borderTop: '1px solid rgba(14,14,15,0.08)',
     position: 'relative',
     overflow: 'hidden',
   },
   headerContainer: {
-    maxWidth: '1360px',
+    width: '100%',
+    maxWidth: '100%',
     margin: '0 auto',
-    padding: '0 32px 40px 32px',
+    padding: '0 48px 36px 48px',
+    boxSizing: 'border-box',
   },
-  headerContent: {
+  headerInner: {
     display: 'flex',
-    flexDirection: 'column',
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    textAlign: 'center',
-    gap: '12px',
-    maxWidth: '720px',
-    margin: '0 auto',
-  },
-  tag: {
-    fontSize: '0.82rem',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: '0.08em',
-    color: '#71717A',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
   },
   title: {
-    fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
-    lineHeight: 1.08,
-    fontWeight: '400',
-    color: '#0E0E0F',
+    fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
+    fontWeight: '500',
+    color: '#0e0e0f',
+    fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.02em',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
     margin: 0,
+    lineHeight: 1.15,
   },
-  serifHighlight: {
-    fontFamily: "'Instrument Serif', Georgia, serif",
-    fontStyle: 'italic',
-    fontWeight: '400',
-    fontSize: '1.08em',
-  },
-  subtitle: {
-    fontSize: '1.02rem',
-    lineHeight: 1.55,
-    color: '#71717A',
-    margin: 0,
-    fontFamily: 'var(--font-family-body)',
-  },
-  reelWrapper: {
+
+  // ── Auto-Scroll Reel Wrapper ─────────────────────────────────────────────
+  reelOuter: {
     width: '100%',
+    overflowX: 'hidden',
     position: 'relative',
-    overflow: 'hidden',
-    paddingTop: '16px',
-    paddingBottom: 0,
-    marginBottom: '-84px', // Exactly 20% of 420px height cut by section bottom boundary
-    maskImage: 'linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
-    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
   },
+
+  // ── Frame Card ───────────────────────────────────────────────────────────
   frameCard: {
-    position: 'relative',
-    height: '420px',
-    borderRadius: '10px 10px 0 0',
-    overflow: 'hidden',
-    cursor: 'pointer',
     flexShrink: 0,
-    backgroundColor: '#F8F9FB',
-    border: '1px solid rgba(0, 0, 0, 0.09)',
-    borderBottom: 'none',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.05)',
-    transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-  },
-  imageContainer: {
-    height: '100%',
-    position: 'relative',
+    width: '360px',
     display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: 'column',
+    gap: '12px',
+    cursor: 'pointer',
+    transition: 'transform 0.25s ease',
   },
-  frameImage: {
+  frameImgWrap: {
+    width: '100%',
+    height: '260px',
+    borderRadius: '16px',
+    overflow: 'hidden',
+    position: 'relative',
+    background: '#F4F4F5',
+    border: '1px solid rgba(14,14,15,0.08)',
+  },
+  frameImg: {
+    width: '100%',
     height: '100%',
-    width: 'auto',
-    maxWidth: 'none',
     objectFit: 'cover',
     display: 'block',
     userSelect: 'none',
-    pointerEvents: 'none',
+    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
   },
-  cardOverlay: {
+  frameOverlay: {
     position: 'absolute',
     inset: 0,
-    background: 'linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%)',
+    borderRadius: '16px',
+    background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.15) 60%, transparent 100%)',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    padding: '20px 20px 100px 20px', // Positioned above the 20% cut-off zone
-    opacity: 0,
-    transition: 'opacity 0.25s ease',
+    padding: '18px',
+    pointerEvents: 'none',
   },
-  overlayContent: {
+  overlayInner: {
     display: 'flex',
     flexDirection: 'column',
     gap: '4px',
-    textAlign: 'left',
   },
-  cardCategory: {
-    fontSize: '0.72rem',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-    color: 'rgba(255, 255, 255, 0.75)',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  cardTitle: {
-    fontSize: '0.98rem',
-    fontWeight: '600',
+  frameTitleLabel: {
+    fontSize: '0.88rem',
+    fontWeight: '500',
     color: '#FFFFFF',
+    fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.01em',
-    fontFamily: 'var(--font-family-body)',
   },
-  zoomBadge: {
+  zoomCircle: {
     width: '34px',
     height: '34px',
     borderRadius: '50%',
-    background: 'rgba(255, 255, 255, 0.2)',
+    background: 'rgba(255,255,255,0.18)',
     backdropFilter: 'blur(8px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
+    border: '1px solid rgba(255,255,255,0.2)',
   },
+  frameMeta: {
+    display: 'flex',
+    flexDirection: 'column',
+    paddingLeft: '2px',
+  },
+  frameMetaTitle: {
+    fontSize: '0.88rem',
+    fontWeight: '500',
+    color: '#0e0e0f',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.01em',
+    lineHeight: 1.3,
+  },
+
+  // ── Lightbox Overlay ─────────────────────────────────────────────────────
   lightboxOverlay: {
     position: 'fixed',
     inset: 0,
     zIndex: 9999,
-    backgroundColor: 'rgba(10, 10, 12, 0.88)',
+    background: 'rgba(10, 10, 12, 0.88)',
     backdropFilter: 'blur(16px)',
-    WebkitBackdropFilter: 'blur(16px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '32px',
+    padding: '24px',
   },
   lightboxContent: {
     position: 'relative',
-    maxWidth: '1100px',
+    maxWidth: '920px',
+    maxHeight: '90vh',
     width: '100%',
-    maxHeight: '92vh',
+    background: '#FFFFFF',
+    borderRadius: '20px',
+    overflow: 'hidden',
+    boxShadow: '0 32px 80px rgba(0, 0, 0, 0.4)',
     display: 'flex',
     flexDirection: 'column',
-    backgroundColor: '#121214',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
-    boxShadow: '0 24px 60px rgba(0, 0, 0, 0.6)',
-    borderRadius: '8px',
-    overflow: 'hidden',
   },
   closeBtn: {
     position: 'absolute',
     top: '16px',
     right: '16px',
-    width: '40px',
-    height: '40px',
+    zIndex: 10,
+    width: '36px',
+    height: '36px',
     borderRadius: '50%',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    background: 'rgba(0, 0, 0, 0.5)',
     border: 'none',
     color: '#FFFFFF',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     cursor: 'pointer',
-    zIndex: 10,
-    transition: 'background-color 0.2s ease',
+    transition: 'background 0.2s ease',
   },
-  lightboxImageWrapper: {
+  lightboxImgWrap: {
     width: '100%',
-    flex: 1,
+    maxHeight: '75vh',
+    overflow: 'hidden',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#09090B',
-    overflow: 'auto',
-    padding: '16px',
-    maxHeight: 'calc(92vh - 80px)',
+    background: '#F4F4F5',
   },
-  lightboxImage: {
-    maxWidth: '100%',
-    maxHeight: '80vh',
+  lightboxImg: {
+    width: '100%',
+    height: '100%',
     objectFit: 'contain',
-    borderRadius: '4px',
+    maxHeight: '75vh',
   },
   lightboxFooter: {
-    padding: '16px 24px',
-    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+    padding: '18px 24px',
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    background: '#FFFFFF',
+    borderTop: '1px solid rgba(14, 14, 15, 0.08)',
   },
-  lightboxCategory: {
-    fontSize: '0.74rem',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-    color: '#A1A1AA',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  lightboxTitle: {
-    fontSize: '1.15rem',
-    fontWeight: '600',
-    color: '#FFFFFF',
-    margin: '4px 0 0 0',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
+  lbTitle: {
+    fontSize: '1rem',
+    fontWeight: '500',
+    color: '#0e0e0f',
+    margin: 0,
+    fontFamily: "var(--font-family-heading)",
   },
 };

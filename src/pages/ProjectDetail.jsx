@@ -1,15 +1,18 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Award, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (id === 'sarthi' || id === 'sarthi-ai') {
+      navigate('/project/sarthi-ai', { replace: true });
+      return;
+    }
     window.scrollTo(0, 0);
-  }, [id]);
+  }, [id, navigate]);
 
   const projectDetails = {
     'zet-journey': {
@@ -189,18 +192,19 @@ const styles = {
     color: 'var(--text-secondary)',
   },
   title: {
-    fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
-    lineHeight: '1.15',
-    fontWeight: '400',
-    fontFamily: "'TASA Orbiter', var(--font-family-heading)",
-    letterSpacing: '-0.01em',
+    fontSize: 'clamp(1.75rem, 3.2vw, 2.4rem)',
+    lineHeight: '1.2',
+    fontWeight: '500',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.02em',
     color: 'var(--text-primary)',
   },
   subtitle: {
-    fontSize: '1.25rem',
+    fontSize: '1rem',
     color: 'var(--text-secondary)',
     maxWidth: '700px',
-    fontWeight: '500',
+    fontWeight: '400',
+    lineHeight: '1.6',
   },
   contentGrid: {
     display: 'grid',
@@ -221,15 +225,16 @@ const styles = {
     paddingBottom: '20px',
   },
   metaLabel: {
-    fontSize: '0.75rem',
-    fontWeight: '700',
+    fontSize: '0.68rem',
+    fontWeight: '500',
     textTransform: 'uppercase',
     color: 'var(--text-tertiary)',
-    letterSpacing: '0.05em',
+    letterSpacing: '0.06em',
+    fontFamily: 'var(--font-family-mono)',
   },
   metaVal: {
-    fontSize: '1.05rem',
-    fontWeight: '600',
+    fontSize: '0.92rem',
+    fontWeight: '500',
     color: 'var(--text-primary)',
   },
   textColumn: {
@@ -243,16 +248,16 @@ const styles = {
     gap: '16px',
   },
   sectionHeading: {
-    fontSize: '1.6rem',
-    fontWeight: '400',
-    fontFamily: "'TASA Orbiter', var(--font-family-heading)",
-    letterSpacing: '-0.01em',
+    fontSize: '1.3rem',
+    fontWeight: '500',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.015em',
     color: 'var(--text-primary)',
   },
   paragraph: {
-    fontSize: '1.1rem',
+    fontSize: '0.96rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.65',
+    lineHeight: '1.68',
   },
   metricsGrid: {
     display: 'grid',

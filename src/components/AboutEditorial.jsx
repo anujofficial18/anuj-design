@@ -106,6 +106,7 @@ export default function AboutEditorial() {
 
         {/* ================= EDITORIAL NARRATIVE (Photo 2) ================= */}
         <motion.div
+          id="experience"
           style={styles.editorialBody}
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -306,49 +307,50 @@ const styles = {
     display: 'block',
   },
   nameLabel: {
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: '0.98rem',
-    fontWeight: '500',
+    fontFamily: "var(--font-family-mono)",
+    fontSize: '0.78rem',
+    fontWeight: '400',
     color: '#3F3F46',
-    letterSpacing: '-0.01em',
-    marginBottom: '26px',
+    letterSpacing: '0.04em',
+    textTransform: 'uppercase',
+    marginBottom: '20px',
   },
   mainHeadline: {
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: 'clamp(2.4rem, 5.4vw, 4.3rem)',
-    lineHeight: 1.14,
+    fontFamily: "var(--font-family-heading)",
+    fontSize: 'clamp(1.75rem, 3.4vw, 2.5rem)',
+    lineHeight: 1.2,
     fontWeight: '450',
     color: '#0E0E10',
-    letterSpacing: '-0.03em',
+    letterSpacing: '-0.025em',
     margin: 0,
     textAlign: 'center',
-    maxWidth: '740px',
+    maxWidth: '680px',
   },
 
   /* Editorial Narrative Body (Image 2) */
   editorialBody: {
     width: '100%',
-    maxWidth: '680px',
+    maxWidth: '640px',
     textAlign: 'left',
     display: 'flex',
     flexDirection: 'column',
   },
   greetingText: {
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: '1.2rem',
+    fontFamily: "var(--font-family-heading)",
+    fontSize: '1.05rem',
     fontWeight: '500',
     color: '#18181B',
-    marginBottom: '26px',
+    marginBottom: '20px',
     marginTop: 0,
     letterSpacing: '-0.01em',
   },
   paragraph: {
     fontFamily: 'var(--font-family-body), -apple-system, BlinkMacSystemFont, sans-serif',
-    fontSize: '1.14rem',
-    lineHeight: 1.72,
+    fontSize: '0.96rem',
+    lineHeight: 1.68,
     color: '#27272A',
     marginTop: 0,
-    marginBottom: '24px',
+    marginBottom: '20px',
     letterSpacing: '-0.005em',
   },
   underlinedLink: {
@@ -370,30 +372,30 @@ const styles = {
 
   /* Let's connect section */
   connectSection: {
-    marginTop: '20px',
+    marginTop: '16px',
     paddingTop: '8px',
   },
   connectTitle: {
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: '1.18rem',
-    fontWeight: '600',
+    fontFamily: "var(--font-family-heading)",
+    fontSize: '1.05rem',
+    fontWeight: '500',
     color: '#18181B',
     letterSpacing: '-0.015em',
-    marginBottom: '18px',
+    marginBottom: '14px',
   },
   socialRow: {
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: '24px',
+    gap: '20px',
   },
   socialLink: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '7px',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: '0.98rem',
-    fontWeight: '500',
+    fontFamily: "var(--font-family-body)",
+    fontSize: '0.9rem',
+    fontWeight: '400',
     color: '#52525B',
     textDecoration: 'none',
     transition: 'color 0.2s ease, transform 0.2s ease',

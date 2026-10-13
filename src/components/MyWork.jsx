@@ -3,241 +3,336 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 // Real High-Fidelity Project Visual Assets
-import zetJourneyAsset from '../assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
+import sarthiAsset from '../assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
 import zetCreditAsset from '../assets/Bison-portfolio-work/LEAP.png';
 import moneyviewUxrAsset from '../assets/Bison-portfolio-work/Frame 1321316411.jpg';
 import moneyviewDataAsset from '../assets/Bison-portfolio-work/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
 
-// Minimal Inline Arrow Icon
-function ArrowUpRightIcon() {
+// ─── Bespoke Domain-Tailored Project Card ─────────────────────────────────────
+function ProjectCard({ proj, index, onClick }) {
+  const isDark = proj.theme === 'dark';
+
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="7" y1="17" x2="17" y2="7" />
-      <polyline points="7 7 17 7 17 17" />
-    </svg>
+    <motion.article
+      style={styles.card}
+      onClick={onClick}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -6 }}
+      className={`bespoke-project-card bespoke-card-${proj.id}`}
+    >
+      {/* ── Top Canvas: Unique Background, Pattern, Typographic Badge & Positioning ── */}
+      <div
+        style={{
+          ...styles.imageFrame,
+          backgroundColor: proj.canvasBg,
+          borderColor: proj.canvasBorder,
+        }}
+        className="bespoke-canvas"
+      >
+        {/* Domain-specific background texture / pattern */}
+        <div style={{ ...styles.canvasPattern, ...proj.patternStyle }} />
+
+        {/* Top-Left Domain Label */}
+        <div style={{ ...styles.topLabel, color: proj.topLabelColor }}>
+          {proj.topIcon && <span style={{ marginRight: 6 }}>{proj.topIcon}</span>}
+          {proj.label}
+        </div>
+
+        {/* Bottom-Left Typographic Role Statement */}
+        <div style={styles.roleBlock}>
+          <div
+            style={{
+              ...styles.roleMainText,
+              color: isDark ? '#FFFFFF' : '#0e0e0f',
+            }}
+          >
+            {proj.rolePrefix}{' '}
+            <span
+              style={{
+                ...styles.roleHighlightTag,
+                backgroundColor: proj.highlightBg,
+                color: proj.highlightColor,
+                border: proj.highlightBorder ? `1px solid ${proj.highlightBorder}` : 'none',
+              }}
+            >
+              {proj.roleHighlight}
+            </span>
+          </div>
+          <div
+            style={{
+              ...styles.roleSub,
+              color: proj.roleSubColor,
+            }}
+          >
+            {proj.roleSub}
+          </div>
+        </div>
+
+        {/* Floating Product UI Mockup (Custom positioning per project) */}
+        <div
+          style={{
+            ...styles.mockupWrapper,
+            ...proj.mockupStyle,
+          }}
+          className="bespoke-mockup-wrap"
+        >
+          <img
+            src={proj.image}
+            alt={proj.name}
+            style={styles.mockupImg}
+            loading="lazy"
+            draggable="false"
+          />
+        </div>
+
+        {/* Subtle Frame Edge Highlight */}
+        <div
+          style={{
+            ...styles.frameInnerBorder,
+            borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
+          }}
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* ── Content Below Canvas ── */}
+      <div style={styles.cardContent}>
+        {/* Line 1: Project Name + Status Pill */}
+        <div style={styles.nameRow}>
+          <span style={styles.projectName}>{proj.name}</span>
+          <span
+            style={{
+              ...styles.statusPill,
+              backgroundColor: proj.pillBg,
+              color: proj.pillColor,
+              borderColor: proj.pillBorder,
+            }}
+          >
+            {proj.status}
+          </span>
+        </div>
+
+        {/* Line 2: High-Impact Metric Headline */}
+        <h3 style={styles.metricHeadline}>{proj.metricHeadline}</h3>
+
+        {/* Line 3: 1-line contextual explanation */}
+        <p style={styles.contextSubtext}>{proj.contextSubtext}</p>
+
+        {/* Line 4: Action link with domain accent underline */}
+        <div style={styles.linkRow}>
+          <span
+            style={{
+              ...styles.linkText,
+              textDecorationColor: proj.accentColor,
+            }}
+            className="bespoke-link-text"
+          >
+            Read the case study
+          </span>
+          <span style={{ ...styles.arrowIcon, color: proj.accentColor }}>↗</span>
+        </div>
+      </div>
+    </motion.article>
   );
 }
 
+// ─── Main Component ───────────────────────────────────────────────────────────
 export default function MyWork() {
   const navigate = useNavigate();
 
   const projects = [
+    // ── 01. Sarthi AI: Dark Obsidian Matrix + Cyan Glow Terminal ─────────────
     {
-      id: 'zet-journey',
-      shortTitle: 'ZET Loan Engine',
-      company: 'ZET',
-      tags: ['UX & UI Design', 'Systems Architecture', 'Fintech', 'Guided Flow'],
-      hook: 'Borrowers were abandoning loans during complex 14-field multi-tier forms. I redesigned the engine into an intuitive progressive 9-minute guided flow.',
-      theme: {
-        bg: 'linear-gradient(180deg, #FFFFFF 0%, #F6FAFC 100%)',
-        accentColor: '#0284C7',
-        border: 'rgba(14, 165, 233, 0.18)',
-        hoverBorder: 'rgba(14, 165, 233, 0.38)',
-        textPrimary: '#111827',
-        textSecondary: '#4B5563',
-        pillBg: '#F0F7FB',
-        pillBorder: 'rgba(14, 165, 233, 0.18)',
-        pillText: '#0369A1',
+      id: 'sarthi-ai',
+      theme: 'dark',
+      label: 'CONVERSATIONAL AI',
+      topIcon: '✦',
+      topLabelColor: '#38BDF8',
+      rolePrefix: 'AI Terminal',
+      roleHighlight: 'Designer',
+      roleSub: 'TRADING TERMINAL · 10K TRADERS',
+      roleSubColor: '#94A3B8',
+      canvasBg: '#0B0F19',
+      canvasBorder: 'rgba(56, 189, 248, 0.2)',
+      patternStyle: {
+        backgroundImage: 'radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px)',
+        backgroundSize: '20px 20px',
       },
-      stats: [
-        { value: '+68%', label: 'Completion Lift' },
-        { value: '9 min', label: 'Time-to-Apply' }
-      ],
-      image: zetJourneyAsset,
+      highlightBg: 'rgba(56, 189, 248, 0.18)',
+      highlightColor: '#38BDF8',
+      highlightBorder: 'rgba(56, 189, 248, 0.4)',
+      mockupStyle: {
+        top: '10%',
+        right: '-4%',
+        width: '58%',
+        height: '92%',
+        transform: 'rotate(-4deg)',
+        boxShadow: '0 20px 48px -8px rgba(0, 0, 0, 0.7), 0 0 24px rgba(56, 189, 248, 0.12)',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        borderRadius: '12px',
+      },
+      name: 'Sarthi AI',
+      status: 'Live on Terminal',
+      pillBg: '#E0F2FE',
+      pillColor: '#0284C7',
+      pillBorder: '#BAE6FD',
+      metricHeadline: '42% reduction in order reject tickets',
+      contextSubtext: 'Autonomous AI assistant diagnosing margin deficits and order rejects in under 3 seconds.',
+      accentColor: '#0284C7',
+      image: sarthiAsset,
     },
+
+    // ── 02. ZET Credit: Warm Cream Isometric + Tangerine Score Pill ──────────
     {
       id: 'zet-credit',
-      shortTitle: 'Credit Simulator',
-      company: 'ZET',
-      tags: ['Gamification', 'Behavioral UX', 'Simulation', 'Credit Growth'],
-      hook: 'Credit scores felt punitive and opaque to borrowers. I engineered an interactive simulator that gamifies score gains and builds healthy financial habits.',
-      theme: {
-        bg: 'linear-gradient(180deg, #FFFFFF 0%, #FAF8FC 100%)',
-        accentColor: '#7C3AED',
-        border: 'rgba(147, 51, 234, 0.16)',
-        hoverBorder: 'rgba(147, 51, 234, 0.36)',
-        textPrimary: '#111827',
-        textSecondary: '#4B5563',
-        pillBg: '#F7F3FB',
-        pillBorder: 'rgba(147, 51, 234, 0.16)',
-        pillText: '#6D28D9',
+      theme: 'light',
+      label: 'BEHAVIORAL UX',
+      topIcon: '◈',
+      topLabelColor: '#C2410C',
+      rolePrefix: 'Gamified',
+      roleHighlight: 'UX Lead',
+      roleSub: 'PROGRESS CHECKLISTS & SCORE LOOPS',
+      roleSubColor: '#78716C',
+      canvasBg: '#FAF7F2',
+      canvasBorder: 'rgba(234, 88, 12, 0.15)',
+      patternStyle: {
+        backgroundImage: 'repeating-linear-gradient(45deg, rgba(234, 88, 12, 0.04) 0px, rgba(234, 88, 12, 0.04) 1px, transparent 0px, transparent 14px)',
       },
-      stats: [
-        { value: '+42 pts', label: 'Avg Score Lift' },
-        { value: '50K+', label: 'Active Borrowers' }
-      ],
+      highlightBg: '#FFEDD5',
+      highlightColor: '#C2410C',
+      highlightBorder: '#FDBA74',
+      mockupStyle: {
+        top: '12%',
+        right: '2%',
+        width: '52%',
+        height: '96%',
+        transform: 'rotate(2deg) translateY(4px)',
+        boxShadow: '0 18px 40px -6px rgba(194, 65, 12, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05)',
+        border: '1px solid rgba(234, 88, 12, 0.12)',
+        borderRadius: '14px',
+      },
+      name: 'ZET Credit Simulator',
+      status: '50K+ Active',
+      pillBg: '#FFEDD5',
+      pillColor: '#C2410C',
+      pillBorder: '#FED7AA',
+      metricHeadline: '+42 pts average score lift across borrowers',
+      contextSubtext: 'Turned punitive credit score anxieties into actionable, rewarding game loops.',
+      accentColor: '#EA580C',
       image: zetCreditAsset,
     },
+
+    // ── 03. Moneyview UXR: Fresh Sage Blueprint + Forest Stamp ───────────────
     {
       id: 'moneyview-uxr',
-      shortTitle: 'Tier 2/3 Field UXR',
-      company: 'Moneyview',
-      tags: ['User Research', 'Ethnography', 'Mental Models', 'Vernacular'],
-      hook: 'First-time borrowers in Tier 2/3 cities hesitated at the final disbursal stage. I conducted 12-city field ethnographies to architect transparent vernacular flows.',
-      theme: {
-        bg: 'linear-gradient(180deg, #FFFFFF 0%, #F6FAF7 100%)',
-        accentColor: '#059669',
-        border: 'rgba(16, 185, 129, 0.18)',
-        hoverBorder: 'rgba(16, 185, 129, 0.38)',
-        textPrimary: '#111827',
-        textSecondary: '#4B5563',
-        pillBg: '#F0F8F3',
-        pillBorder: 'rgba(16, 185, 129, 0.18)',
-        pillText: '#047857',
+      theme: 'light',
+      label: 'FIELD ETHNOGRAPHY',
+      topIcon: '◎',
+      topLabelColor: '#15803D',
+      rolePrefix: '12-City',
+      roleHighlight: 'Field Lead',
+      roleSub: 'IN-HOME BHARAT RESEARCH SPRINT',
+      roleSubColor: '#4B5563',
+      canvasBg: '#F2FAF5',
+      canvasBorder: 'rgba(22, 163, 74, 0.18)',
+      patternStyle: {
+        backgroundImage: 'linear-gradient(rgba(22, 163, 74, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 163, 74, 0.06) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
       },
-      stats: [
-        { value: '12 Cities', label: 'In-Situ Field UXR' },
-        { value: '-48%', label: 'Disbursal Drop-off' }
-      ],
+      highlightBg: '#DCFCE7',
+      highlightColor: '#15803D',
+      highlightBorder: '#86EFAC',
+      mockupStyle: {
+        top: '8%',
+        right: '-3%',
+        width: '57%',
+        height: '92%',
+        transform: 'rotate(-3deg)',
+        boxShadow: '0 16px 36px -6px rgba(21, 128, 61, 0.15), 0 2px 8px rgba(0, 0, 0, 0.04)',
+        border: '1px solid rgba(22, 163, 74, 0.14)',
+        borderRadius: '14px',
+      },
+      name: 'Moneyview Field UXR',
+      status: 'Shipped Funnel',
+      pillBg: '#DCFCE7',
+      pillColor: '#15803D',
+      pillBorder: '#86EFAC',
+      metricHeadline: '48% drop-off cut in Tier 2/3 regions',
+      contextSubtext: 'Discovered vernacular cognitive friction at final loan disbursal through direct visits.',
+      accentColor: '#16A34A',
       image: moneyviewUxrAsset,
     },
+
+    // ── 04. Moneyview Consent: Precision Silver Slate + Indigo Shield ─────────
     {
       id: 'moneyview-data',
-      shortTitle: 'Granular Consent Hub',
-      company: 'Moneyview',
-      tags: ['Privacy UX', 'RBI Compliance', 'Architecture', 'Trust Systems'],
-      hook: 'Forced blanket app permissions triggered uninstalls and borrower mistrust. I designed India’s first value-exchange permission and consent architecture.',
-      theme: {
-        bg: 'linear-gradient(180deg, #FFFFFF 0%, #F5F8FB 100%)',
-        accentColor: '#2563EB',
-        border: 'rgba(37, 99, 235, 0.18)',
-        hoverBorder: 'rgba(37, 99, 235, 0.38)',
-        textPrimary: '#111827',
-        textSecondary: '#4B5563',
-        pillBg: '#F0F4FA',
-        pillBorder: 'rgba(37, 99, 235, 0.18)',
-        pillText: '#1D4ED8',
+      theme: 'light',
+      label: 'REGULATORY SYSTEMS',
+      topIcon: '◆',
+      topLabelColor: '#4338CA',
+      rolePrefix: 'Systems',
+      roleHighlight: 'Architect',
+      roleSub: '100% RBI COMPLIANCE ARCHITECTURE',
+      roleSubColor: '#64748B',
+      canvasBg: '#F8FAFC',
+      canvasBorder: 'rgba(99, 102, 241, 0.18)',
+      patternStyle: {
+        backgroundImage: 'radial-gradient(rgba(79, 70, 229, 0.12) 1.5px, transparent 1.5px)',
+        backgroundSize: '16px 16px',
       },
-      stats: [
-        { value: '92%', label: 'Comprehension' },
-        { value: '100%', label: 'RBI Compliance' }
-      ],
+      highlightBg: '#EEF2FF',
+      highlightColor: '#4338CA',
+      highlightBorder: '#C7D2FE',
+      mockupStyle: {
+        top: '12%',
+        right: '0%',
+        width: '60%',
+        height: '88%',
+        transform: 'rotate(0deg)',
+        boxShadow: '0 18px 40px -6px rgba(67, 56, 202, 0.16), 0 0 0 1px rgba(99, 102, 241, 0.12)',
+        border: '1px solid rgba(99, 102, 241, 0.15)',
+        borderRadius: '12px',
+      },
+      name: 'Moneyview Consent Hub',
+      status: 'RBI Verified',
+      pillBg: '#EEF2FF',
+      pillColor: '#4338CA',
+      pillBorder: '#C7D2FE',
+      metricHeadline: '100% compliance with 92% comprehension',
+      contextSubtext: 'Transformed coercive blanket permissions into transparent value-for-data trade-offs.',
+      accentColor: '#4F46E5',
       image: moneyviewDataAsset,
     },
   ];
 
-  // 2-Column Masonry Split
-  const col1Projects = [projects[0], projects[2]];
-  const col2Projects = [projects[1], projects[3]];
-
-  const renderProjectCard = (proj, idx) => (
-    <motion.article
-      key={proj.id}
-      className="hero-styled-project-card"
-      style={{
-        ...styles.cardContainer,
-        background: proj.theme.bg,
-        borderColor: proj.theme.border,
-      }}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      whileHover={{ 
-        y: -5, 
-        borderColor: proj.theme.hoverBorder,
-        boxShadow: '0 16px 40px -12px rgba(0, 0, 0, 0.08)' 
-      }}
-      transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      onClick={() => navigate(`/project/${proj.id}`)}
-    >
-      {/* 1. Header: Title & Clean Action Arrow */}
-      <div style={styles.cardHeaderRow}>
-        <h3 style={{ ...styles.cardTitle, color: proj.theme.textPrimary }}>
-          {proj.shortTitle}
-        </h3>
-        <div 
-          style={{ 
-            ...styles.arrowIconWrap, 
-            color: proj.theme.accentColor,
-          }}
-          className="card-arrow-badge"
-        >
-          <ArrowUpRightIcon />
-        </div>
-      </div>
-
-      {/* 2. Skill / Tag Pills (Sharp Edges, Calm Tones) */}
-      <div style={styles.tagsRow}>
-        {proj.tags.map((tag, tIdx) => (
-          <span 
-            key={tIdx} 
-            style={{ 
-              ...styles.tagPill, 
-              backgroundColor: proj.theme.pillBg,
-              borderColor: proj.theme.pillBorder,
-              color: proj.theme.pillText,
-            }}
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      {/* 3. Narrative Hook */}
-      <p style={{ ...styles.cardHook, color: proj.theme.textSecondary }}>
-        {proj.hook}
-      </p>
-
-      {/* 4. Two Key Stats (Sharp Edges, Clean Typography) */}
-      <div style={{ ...styles.statsGrid, borderTopColor: proj.theme.border, borderBottomColor: proj.theme.border }}>
-        {proj.stats.map((st, sIdx) => (
-          <div key={sIdx} style={styles.statBox}>
-            <span 
-              style={{ 
-                ...styles.statVal, 
-                color: proj.theme.textPrimary,
-              }}
-            >
-              {st.value}
-            </span>
-            <span style={{ ...styles.statLbl, color: proj.theme.textSecondary }}>
-              {st.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      {/* 5. Device Mockup Image Showcase (Sharp Edges) */}
-      <div style={styles.mockupContainer}>
-        <img 
-          src={proj.image} 
-          alt={proj.shortTitle} 
-          style={styles.mockupImg}
-          className="card-mockup-zoom"
-          loading="lazy"
-        />
-      </div>
-    </motion.article>
-  );
-
   return (
     <section id="work" style={styles.section}>
-      {/* Top Ambient Transition Shade from Hero */}
-      <div style={styles.topAmbientTransitionGlow} aria-hidden="true" />
+      <div style={styles.container}>
 
-      <div className="grid-container" style={styles.container}>
-        
-        {/* Section Header */}
-        <div style={styles.headerBlock}>
-          <h2 style={styles.mainTitle}>
-            Selected Work <span style={styles.serifHighlight}>& Case Studies</span>
-          </h2>
-          <p style={styles.subNarrative}>
-            Deep dive into complex design systems, high-conversion pipelines, and user research.
-          </p>
-        </div>
+        {/* Section Header — Title only, without line below */}
+        <motion.div
+          style={styles.headerBlock}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 style={styles.sectionTitle}>Selected Work</h2>
+        </motion.div>
 
-        {/* 2-Column Masonry Grid */}
-        <div className="project-masonry-grid">
-          {/* Column 1 (Left) */}
-          <div className="project-masonry-col">
-            {col1Projects.map((proj, idx) => renderProjectCard(proj, idx * 2))}
-          </div>
-
-          {/* Column 2 (Right - Staggered offset) */}
-          <div className="project-masonry-col-staggered">
-            {col2Projects.map((proj, idx) => renderProjectCard(proj, idx * 2 + 1))}
-          </div>
+        {/* 2x2 Projects Grid with Bespoke Personalities */}
+        <div style={styles.gridContainer} className="projects-2x2-grid">
+          {projects.map((proj, idx) => (
+            <ProjectCard
+              key={proj.id}
+              proj={proj}
+              index={idx}
+              onClick={() => navigate(`/project/${proj.id}`)}
+            />
+          ))}
         </div>
 
       </div>
@@ -247,167 +342,199 @@ export default function MyWork() {
 
 const styles = {
   section: {
-    paddingTop: '85px',
-    paddingBottom: '120px',
-    background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 25%, #FFFFFF 100%)',
     position: 'relative',
-    borderTop: '1px solid #EDEDF0',
     width: '100%',
+    background: '#FFFFFF',
+    paddingTop: '80px',
+    paddingBottom: '100px',
     boxSizing: 'border-box',
     overflow: 'hidden',
   },
-  topAmbientTransitionGlow: {
-    position: 'absolute',
-    top: 0,
-    left: '5%',
-    right: '5%',
-    height: '340px',
-    background: 'radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(186, 230, 253, 0.07) 50%, transparent 75%)',
-    pointerEvents: 'none',
-    zIndex: 0,
-  },
   container: {
-    maxWidth: '1280px',
-    margin: '0 auto',
     position: 'relative',
     zIndex: 1,
+    width: '100%',
+    maxWidth: '100%',
+    margin: '0 auto',
+    padding: '0 48px',
+    boxSizing: 'border-box',
   },
   headerBlock: {
-    marginBottom: '52px',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '12px',
+    marginBottom: '40px',
   },
-  mainTitle: {
-    fontSize: 'clamp(2.4rem, 4vw, 3.4rem)',
-    fontWeight: '700',
-    lineHeight: 1.12,
-    color: '#0E0E0F',
-    letterSpacing: '-0.03em',
-    margin: 0,
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  serifHighlight: {
-    fontFamily: "'Instrument Serif', Georgia, serif",
-    fontStyle: 'italic',
-    fontWeight: '400',
-    fontSize: '1.08em',
-    color: '#3F3F46',
-  },
-  subNarrative: {
-    fontSize: '1rem',
-    lineHeight: 1.55,
-    color: '#5A5A62',
-    margin: 0,
-    maxWidth: '560px',
-    fontFamily: 'var(--font-family-body)',
-  },
-
-  /* Card Container (Sharp Edges, Subtle Architectural Style) */
-  cardContainer: {
-    borderRadius: '0px',
-    padding: 'clamp(26px, 3.4vw, 38px)',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '20px',
-    border: '1px solid',
-    boxShadow: '0 4px 20px -4px rgba(0, 0, 0, 0.04)',
-    cursor: 'pointer',
-    position: 'relative',
-    transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease',
-  },
-  cardHeaderRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    gap: '16px',
-  },
-  cardTitle: {
-    fontSize: 'clamp(1.5rem, 2.4vw, 1.85rem)',
-    fontWeight: '700',
+  sectionTitle: {
+    fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
+    fontWeight: '500',
+    color: '#0e0e0f',
+    fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.02em',
     margin: 0,
-    lineHeight: 1.2,
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  arrowIconWrap: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '4px',
-    transition: 'transform 0.25s ease',
+    lineHeight: 1.15,
   },
 
-  /* Tag Pills (Sharp Edges, Calm Tones) */
-  tagsRow: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '8px',
-  },
-  tagPill: {
-    borderRadius: '0px',
-    border: '1px solid',
-    padding: '4px 10px',
-    fontSize: '0.74rem',
-    fontWeight: '500',
-    letterSpacing: '0.01em',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  cardHook: {
-    fontSize: '0.94rem',
-    lineHeight: 1.6,
-    margin: 0,
-    fontWeight: '400',
-    fontFamily: 'var(--font-family-body)',
-  },
-
-  /* Stats Grid (Sharp Edges) */
-  statsGrid: {
+  // ── 2x2 Grid Container ────────────────────────────────────────────────────
+  gridContainer: {
     display: 'grid',
     gridTemplateColumns: 'repeat(2, 1fr)',
-    gap: '16px',
-    padding: '16px 0',
-    borderTop: '1px solid',
-    borderBottom: '1px solid',
-  },
-  statBox: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '4px',
-  },
-  statVal: {
-    fontSize: '1.45rem',
-    fontWeight: '800',
-    lineHeight: 1.1,
-    letterSpacing: '-0.02em',
-    fontVariantNumeric: 'tabular-nums',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
-  },
-  statLbl: {
-    fontSize: '0.72rem',
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: '0.04em',
-    fontFamily: "'TASA Orbiter', -apple-system, BlinkMacSystemFont, sans-serif",
+    columnGap: '36px',
+    rowGap: '52px',
+    width: '100%',
   },
 
-  /* Mockup Frame (Sharp Edges) */
-  mockupContainer: {
+  // ── Card ──────────────────────────────────────────────────────────────────
+  card: {
     width: '100%',
-    aspectRatio: '16 / 10.5',
-    borderRadius: '0px',
+    display: 'flex',
+    flexDirection: 'column',
+    cursor: 'pointer',
+  },
+
+  // Visual Image Frame
+  imageFrame: {
+    width: '100%',
+    aspectRatio: '16 / 10',
+    borderRadius: '18px',
     overflow: 'hidden',
-    background: 'rgba(0, 0, 0, 0.02)',
-    border: '1px solid rgba(0, 0, 0, 0.06)',
-    boxShadow: '0 8px 24px -6px rgba(0, 0, 0, 0.05)',
-    marginTop: '4px',
+    position: 'relative',
+    border: '1px solid rgba(14, 14, 15, 0.08)',
+    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)',
+    transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
+  },
+  canvasPattern: {
+    position: 'absolute',
+    inset: 0,
+    pointerEvents: 'none',
+  },
+  topLabel: {
+    position: 'absolute',
+    top: '18px',
+    left: '22px',
+    fontSize: '10.5px',
+    fontWeight: '400',
+    letterSpacing: '0.09em',
+    fontFamily: "var(--font-family-mono)",
+    textTransform: 'uppercase',
+    zIndex: 2,
+    display: 'flex',
+    alignItems: 'center',
+    opacity: 0.85,
+  },
+  roleBlock: {
+    position: 'absolute',
+    bottom: '20px',
+    left: '22px',
+    zIndex: 2,
+    maxWidth: '52%',
+  },
+  roleMainText: {
+    fontSize: 'clamp(18px, 1.9vw, 22px)',
+    fontWeight: '400',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.015em',
+    lineHeight: '1.25',
+  },
+  roleHighlightTag: {
+    padding: '2px 7px',
+    borderRadius: '4px',
+    display: 'inline-block',
+    fontSize: '0.94em',
+    fontWeight: '550',
+    letterSpacing: '-0.01em',
+  },
+  roleSub: {
+    fontSize: '9.5px',
+    fontWeight: '400',
+    letterSpacing: '0.07em',
+    fontFamily: "var(--font-family-mono)",
+    textTransform: 'uppercase',
+    marginTop: '5px',
+    opacity: 0.75,
+  },
+  mockupWrapper: {
+    position: 'absolute',
+    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
+    zIndex: 1,
   },
   mockupImg: {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
     display: 'block',
-    borderRadius: '0px',
-    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+  },
+  frameInnerBorder: {
+    position: 'absolute',
+    inset: 0,
+    borderRadius: '18px',
+    border: '1px solid rgba(0, 0, 0, 0.04)',
+    pointerEvents: 'none',
+    zIndex: 3,
+  },
+
+  // ── Card Content Below Canvas (Clear Typographic Hierarchy) ──
+  cardContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    marginTop: '16px',
+  },
+  nameRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+  },
+  projectName: {
+    fontSize: '13px',
+    fontWeight: '450',
+    color: '#4B5563',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.01em',
+  },
+  statusPill: {
+    fontSize: '10.5px',
+    fontWeight: '450',
+    border: '1px solid transparent',
+    padding: '1px 7px',
+    borderRadius: '100px',
+    letterSpacing: '0.02em',
+  },
+  metricHeadline: {
+    fontSize: 'clamp(18px, 1.85vw, 22px)',
+    fontWeight: '550',
+    color: '#0e0e0f',
+    fontFamily: "var(--font-family-heading)",
+    letterSpacing: '-0.025em',
+    lineHeight: '1.3',
+    margin: '7px 0 0 0',
+  },
+  contextSubtext: {
+    fontSize: '13.5px',
+    fontWeight: '350',
+    color: '#6B7280',
+    fontFamily: "var(--font-family-body)",
+    lineHeight: '1.55',
+    margin: '6px 0 0 0',
+  },
+  linkRow: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '4px',
+    marginTop: '11px',
+    width: 'fit-content',
+  },
+  linkText: {
+    fontSize: '13px',
+    fontWeight: '400',
+    color: '#18181B',
+    fontFamily: "var(--font-family-body)",
+    textDecoration: 'underline',
+    textUnderlineOffset: '3.5px',
+    textDecorationThickness: '1px',
+    transition: 'color 0.2s ease',
+  },
+  arrowIcon: {
+    fontSize: '12px',
+    lineHeight: '1',
+    transition: 'transform 0.2s ease',
   },
 };

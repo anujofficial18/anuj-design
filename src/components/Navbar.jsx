@@ -8,6 +8,8 @@ export default function Navbar() {
   const [activeTab, setActiveTab] = useState('Overview');
   const [isVisible, setIsVisible] = useState(true);
 
+  const [isHeroMode, setIsHeroMode] = useState(location.pathname === '/');
+
   const navItems = [
     { name: 'Overview', path: '/', isAnchor: true, targetId: 'home' },
     { name: 'My Work', path: '/', isAnchor: true, targetId: 'work' },
@@ -28,6 +30,15 @@ export default function Navbar() {
         setIsVisible(true);
       }
       lastY = currentY;
+
+      // When on the homepage, check if within hero section
+      if (location.pathname === '/') {
+        const heroEl = document.getElementById('home');
+        const heroHeight = heroEl ? heroEl.offsetHeight : 680;
+        setIsHeroMode(currentY < heroHeight - 140);
+      } else {
+        setIsHeroMode(false);
+      }
 
       if (location.pathname !== '/') {
         setActiveTab('');
@@ -55,6 +66,8 @@ export default function Navbar() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    // Run once on mount to initialize
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
@@ -84,27 +97,59 @@ export default function Navbar() {
       animate={{ x: '-50%', y: isVisible ? 0 : -120 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
-      <nav style={styles.navBar}>
+      <nav style={{
+        ...styles.navBar,
+        background: isHeroMode 
+          ? 'rgba(20, 26, 68, 0.42)' 
+          : 'rgba(255, 255, 255, 0.85)',
+        border: isHeroMode 
+          ? '1px solid rgba(255, 255, 255, 0.12)' 
+          : '1px solid rgba(17, 16, 17, 0.08)',
+        boxShadow: isHeroMode 
+          ? '0 12px 36px -8px rgba(10, 14, 45, 0.4)' 
+          : '0 4px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)',
+      }}>
         <div style={styles.brandBadge}>
-          <span style={styles.bisonIcon}>✦</span>
-          <span style={styles.brandName}>Anuj Joshi</span>
+          <span style={{
+            ...styles.bisonIcon,
+            color: isHeroMode ? '#BCC4F1' : '#4F46E5',
+          }}>✦</span>
+          <span style={{
+            ...styles.brandName,
+            color: isHeroMode ? '#FFFFFF' : '#0E0E0F',
+          }}>Anuj Joshi</span>
         </div>
-        <div style={styles.navDivider} />
+        <div style={{
+          ...styles.navDivider,
+          background: isHeroMode ? 'rgba(255, 255, 255, 0.14)' : '#EAEAEA',
+        }} />
         {navItems.map((item) => {
           const isActive = activeTab === item.name;
+          const buttonColor = isHeroMode
+            ? (isActive ? '#FFFFFF' : 'rgba(228, 233, 250, 0.72)')
+            : (isActive ? '#0E0E0F' : '#666668');
+
           return (
             <button
               key={item.name}
               onClick={() => handleNavClick(item)}
               style={{
                 ...styles.navButton,
-                color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)'
+                color: buttonColor,
               }}
             >
               {isActive && (
                 <motion.div
                   layoutId="active-pill-studio"
-                  style={styles.activePill}
+                  style={{
+                    ...styles.activePill,
+                    backgroundColor: isHeroMode 
+                      ? 'rgba(255, 255, 255, 0.14)' 
+                      : '#F4F4F6',
+                    border: isHeroMode 
+                      ? '1px solid rgba(255, 255, 255, 0.1)' 
+                      : 'none',
+                  }}
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -112,10 +157,18 @@ export default function Navbar() {
             </button>
           );
         })}
-        <div style={styles.navDivider} />
+        <div style={{
+          ...styles.navDivider,
+          background: isHeroMode ? 'rgba(255, 255, 255, 0.14)' : '#EAEAEA',
+        }} />
         <a 
           href="mailto:anujofficial18@gmail.com"
-          style={styles.contactPill}
+          style={{
+            ...styles.contactPill,
+            color: isHeroMode ? '#FFFFFF' : '#0E0E0F',
+            background: isHeroMode ? 'rgba(255, 255, 255, 0.1)' : '#F4F4F6',
+            border: isHeroMode ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid #EAEAEA',
+          }}
         >
           <span>Connect ↗</span>
         </a>
@@ -127,7 +180,7 @@ export default function Navbar() {
 const styles = {
   navContainer: {
     position: 'fixed',
-    top: '24px',
+    top: '20px',
     left: '50%',
     transform: 'translateX(-50%)',
     zIndex: 1000,
@@ -138,50 +191,49 @@ const styles = {
   navBar: {
     display: 'flex',
     alignItems: 'center',
-    gap: '4px',
-    background: 'rgba(255, 255, 255, 0.85)',
-    backdropFilter: 'blur(16px)',
-    WebkitBackdropFilter: 'blur(16px)',
-    border: '1px solid rgba(17, 16, 17, 0.08)',
-    padding: '6px 10px',
+    gap: '3px',
+    backdropFilter: 'blur(20px) saturate(180%)',
+    WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+    padding: '5px 8px',
     borderRadius: '100px',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)'
+    transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
   },
   brandBadge: {
     display: 'flex',
     alignItems: 'center',
     gap: '6px',
-    padding: '6px 12px',
+    padding: '5px 11px',
   },
   bisonIcon: {
-    fontSize: '1rem',
+    fontSize: '0.92rem',
+    transition: 'color 0.3s ease',
   },
   brandName: {
-    fontSize: '0.88rem',
+    fontSize: '0.86rem',
     fontWeight: '700',
-    color: '#0E0E0F',
     letterSpacing: '-0.01em',
+    transition: 'color 0.3s ease',
   },
   navDivider: {
     width: '1px',
-    height: '16px',
-    background: '#EAEAEA',
-    margin: '0 4px',
+    height: '14px',
+    margin: '0 3px',
+    transition: 'background 0.3s ease',
   },
   navButton: {
     position: 'relative',
     background: 'transparent',
     border: 'none',
     outline: 'none',
-    padding: '8px 18px',
+    padding: '7px 15px',
     cursor: 'pointer',
-    fontSize: '0.88rem',
+    fontSize: '0.85rem',
     fontWeight: '600',
     borderRadius: '100px',
     transition: 'color 0.3s ease',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   activePill: {
     position: 'absolute',
@@ -189,25 +241,21 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#F4F4F6',
     borderRadius: '100px',
-    zIndex: 0
+    zIndex: 0,
   },
   navText: {
     position: 'relative',
-    zIndex: 1
+    zIndex: 1,
   },
   contactPill: {
-    fontSize: '0.84rem',
+    fontSize: '0.82rem',
     fontWeight: '600',
-    color: '#0E0E0F',
-    background: '#F4F4F6',
-    border: '1px solid #EAEAEA',
-    padding: '6px 14px',
+    padding: '6px 13px',
     borderRadius: '100px',
     textDecoration: 'none',
     display: 'inline-flex',
     alignItems: 'center',
-    transition: 'all 0.2s ease',
+    transition: 'all 0.25s ease',
   }
 };

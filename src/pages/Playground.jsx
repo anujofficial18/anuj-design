@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Clipboard, RefreshCw, Trash2, Eye } from 'lucide-react';
+import { Check, RefreshCw, Trash2 } from 'lucide-react';
 
 export default function Playground() {
 const location = useLocation();
@@ -60,7 +59,7 @@ normalAAA: roundedRatio >= 7.0,
 largeAA: roundedRatio >= 3.0,
 largeAAA: roundedRatio >= 4.5
 });
-} catch (e) {
+} catch {
 // Catch invalid hexes
 }
 }, [fgColor, bgColor]);
@@ -384,7 +383,7 @@ display: 'block',
 title: {
 fontSize: 'clamp(2.2rem, 5vw, 3.2rem)',
 fontWeight: '400',
-fontFamily: "'TASA Orbiter', var(--font-family-heading)",
+fontFamily: "var(--font-family-heading)",
 letterSpacing: '-0.01em',
 marginBottom: '16px',
 },
@@ -417,7 +416,7 @@ marginBottom: '30px',
 widgetTitle: {
 fontSize: '1.4rem',
 fontWeight: '400',
-fontFamily: "'TASA Orbiter', var(--font-family-heading)",
+fontFamily: "var(--font-family-heading)",
 letterSpacing: '-0.01em',
 },
 widgetDesc: {
