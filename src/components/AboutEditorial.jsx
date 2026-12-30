@@ -2,44 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import anujPortrait from '../assets/Anuj.png';
 
-// Minimal SVG Icons Matching Screenshot
-function TelegramIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="22" y1="2" x2="11" y2="13" />
-      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.92 0 1.66-.74 1.66-1.66 0-.91-.74-1.66-1.66-1.66-.92 0-1.66.75-1.66 1.66 0 .92.74 1.66 1.66 1.66m1.39 9.74v-8.37H5.07v8.37h2.78z" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-      <polyline points="14 2 14 8 20 8" />
-      <line x1="16" y1="13" x2="8" y2="13" />
-      <line x1="16" y1="17" x2="8" y2="17" />
-    </svg>
-  );
-}
-
 // Bespoke Isometric Stacked Layers Icon with '+' (Matching Reference Photo 1)
 function StackedLayersIcon({ size = '0.88em' }) {
   return (
@@ -56,7 +18,7 @@ function StackedLayersIcon({ size = '0.88em' }) {
         display: 'inline-block',
         verticalAlign: '-0.08em',
         margin: '0 0.12em',
-        color: '#0E0E10',
+        color: 'var(--ink)',
       }}
       aria-hidden="true"
     >
@@ -106,7 +68,6 @@ export default function AboutEditorial() {
 
         {/* ================= EDITORIAL NARRATIVE (Photo 2) ================= */}
         <motion.div
-          id="experience"
           style={styles.editorialBody}
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -198,58 +159,64 @@ export default function AboutEditorial() {
             </a>{' '}
             Product Design Fellow.
           </p>
+        </motion.div>
 
-          {/* Connection Section */}
-          <div style={styles.connectSection}>
-            <div style={styles.connectTitle}>Let's connect</div>
-            
-            <div style={styles.socialRow}>
-              {/* Telegram / Direct Message */}
-              <a
-                href="https://wa.me/916268366678"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={styles.socialLink}
-                className="editorial-social-pill"
-              >
-                <TelegramIcon />
-                <span>Telegram</span>
-              </a>
+        {/* ================= PAST EXPERIENCES ================= */}
+        <motion.div
+          id="experience"
+          className="mt-14 w-full max-w-[640px] text-left"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="mb-4 font-mono text-[12px] font-normal tracking-[0.1em] text-[#6B7280] uppercase">
+            Experience
+          </p>
 
-              {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/in/ux-anuj"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={styles.socialLink}
-                className="editorial-social-pill"
+          <div className="border-t border-[#E5E7EB]">
+            {[
+              {
+                company: 'Pixela UX/UI Studio',
+                href: 'https://www.linkedin.com/company/pixela-ux-ui-studio/',
+                role: 'User Experience Designer',
+                period: '2025–Present',
+              },
+              {
+                company: 'Pixela UX/UI Studio',
+                href: 'https://www.linkedin.com/company/pixela-ux-ui-studio/',
+                role: 'UI/UX Design Trainee',
+                period: '2024–25',
+              },
+              {
+                company: 'Codiotic Technologies',
+                href: 'https://www.codiotic.com',
+                role: 'Product Designer',
+                period: '2022–24',
+              },
+            ].map((item) => (
+              <div
+                key={`${item.company}-${item.role}`}
+                className="grid grid-cols-1 gap-1 border-b border-[#E5E7EB] py-4 sm:grid-cols-[1.15fr_1.45fr_auto] sm:items-center sm:gap-4"
               >
-                <LinkedInIcon />
-                <span>LinkedIn</span>
-              </a>
-
-              {/* Email */}
-              <a
-                href="mailto:anujofficial18@gmail.com"
-                style={styles.socialLink}
-                className="editorial-social-pill"
-              >
-                <MailIcon />
-                <span>Email</span>
-              </a>
-
-              {/* Resume */}
-              <a
-                href="/Anuj_Joshi_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={styles.socialLink}
-                className="editorial-social-pill"
-              >
-                <FileIcon />
-                <span>Resume</span>
-              </a>
-            </div>
+                <div className="text-[15px] font-semibold text-[#0B1E36]">
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#0B69D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+                  >
+                    {item.company}
+                  </a>
+                </div>
+                <div className="text-[15px] font-normal text-[#6B7280]">
+                  {item.role}
+                </div>
+                <div className="text-[15px] font-normal text-[#6B7280] tabular-nums sm:text-right">
+                  {item.period}
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>
@@ -261,9 +228,7 @@ const styles = {
   section: {
     width: '100%',
     padding: 'clamp(90px, 12vh, 150px) 24px',
-    backgroundColor: '#FAF9F6',
-    borderTop: '1px solid #ECECEE',
-    borderBottom: '1px solid #ECECEE',
+    backgroundColor: 'var(--bg)',
     position: 'relative',
     display: 'flex',
     justifyContent: 'center',
@@ -291,10 +256,10 @@ const styles = {
     height: '92px',
     borderRadius: '50%',
     overflow: 'hidden',
-    backgroundColor: '#E4E4E7',
+    backgroundColor: 'var(--border)',
     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.08)',
     marginBottom: '16px',
-    border: '1px solid rgba(0, 0, 0, 0.06)',
+    border: '1px solid var(--border)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -310,7 +275,7 @@ const styles = {
     fontFamily: "var(--font-family-mono)",
     fontSize: '0.78rem',
     fontWeight: '400',
-    color: '#3F3F46',
+    color: 'var(--muted)',
     letterSpacing: '0.04em',
     textTransform: 'uppercase',
     marginBottom: '20px',
@@ -320,7 +285,7 @@ const styles = {
     fontSize: 'clamp(1.75rem, 3.4vw, 2.5rem)',
     lineHeight: 1.2,
     fontWeight: '450',
-    color: '#0E0E10',
+    color: 'var(--ink)',
     letterSpacing: '-0.025em',
     margin: 0,
     textAlign: 'center',
@@ -339,7 +304,7 @@ const styles = {
     fontFamily: "var(--font-family-heading)",
     fontSize: '1.05rem',
     fontWeight: '500',
-    color: '#18181B',
+    color: 'var(--ink)',
     marginBottom: '20px',
     marginTop: 0,
     letterSpacing: '-0.01em',
@@ -348,60 +313,25 @@ const styles = {
     fontFamily: 'var(--font-family-body), -apple-system, BlinkMacSystemFont, sans-serif',
     fontSize: '0.96rem',
     lineHeight: 1.68,
-    color: '#27272A',
+    color: 'var(--graphite)',
     marginTop: 0,
     marginBottom: '20px',
     letterSpacing: '-0.005em',
   },
   underlinedLink: {
-    color: '#18181B',
+    color: 'var(--ink)',
     textDecoration: 'underline',
-    textDecorationColor: '#A1A1AA',
+    textDecorationColor: 'var(--accent)',
     textUnderlineOffset: '3.5px',
-    textDecorationThickness: '1px',
+    textDecorationThickness: '1.2px',
     fontWeight: '450',
     transition: 'text-decoration-color 0.2s ease, color 0.2s ease',
   },
   underlinedHighlight: {
-    color: '#18181B',
+    color: 'var(--ink)',
     textDecoration: 'underline',
-    textDecorationColor: '#D4D4D8',
+    textDecorationColor: 'var(--accent)',
     textUnderlineOffset: '3.5px',
-    textDecorationThickness: '1px',
-  },
-
-  /* Let's connect section */
-  connectSection: {
-    marginTop: '16px',
-    paddingTop: '8px',
-  },
-  connectTitle: {
-    fontFamily: "var(--font-family-heading)",
-    fontSize: '1.05rem',
-    fontWeight: '500',
-    color: '#18181B',
-    letterSpacing: '-0.015em',
-    marginBottom: '14px',
-  },
-  socialRow: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: '20px',
-  },
-  socialLink: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '7px',
-    fontFamily: "var(--font-family-body)",
-    fontSize: '0.9rem',
-    fontWeight: '400',
-    color: '#52525B',
-    textDecoration: 'none',
-    transition: 'color 0.2s ease, transform 0.2s ease',
-  },
-  linkIcon: {
-    color: '#71717A',
-    transition: 'color 0.2s ease',
+    textDecorationThickness: '1.2px',
   },
 };

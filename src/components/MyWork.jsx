@@ -2,11 +2,11 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-// Real High-Fidelity Project Visual Assets
-import sarthiAsset from '../assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
-import zetCreditAsset from '../assets/Bison-portfolio-work/LEAP.png';
-import moneyviewUxrAsset from '../assets/Bison-portfolio-work/Frame 1321316411.jpg';
-import moneyviewDataAsset from '../assets/Bison-portfolio-work/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
+// Real High-Fidelity Project Visual Assets (Optimized for instant decoding & zero GPU memory bloat)
+import sarthiAsset from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
+import zetCreditAsset from '../assets/Bison-portfolio-work/optimized/LEAP.png';
+import moneyviewUxrAsset from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
+import moneyviewDataAsset from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
 
 // ─── Bespoke Domain-Tailored Project Card ─────────────────────────────────────
 function ProjectCard({ proj, index, onClick }) {
@@ -19,8 +19,9 @@ function ProjectCard({ proj, index, onClick }) {
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.985, y: -2 }}
       className={`bespoke-project-card bespoke-card-${proj.id}`}
     >
       {/* ── Top Canvas: Unique Background, Pattern, Typographic Badge & Positioning ── */}
@@ -84,6 +85,7 @@ function ProjectCard({ proj, index, onClick }) {
             alt={proj.name}
             style={styles.mockupImg}
             loading="lazy"
+            decoding="async"
             draggable="false"
           />
         </div>
@@ -100,17 +102,10 @@ function ProjectCard({ proj, index, onClick }) {
 
       {/* ── Content Below Canvas ── */}
       <div style={styles.cardContent}>
-        {/* Line 1: Project Name + Status Pill */}
+        {/* Line 1: Project Name + Status Pill (Chips, tags and status pills: --ink text on --chip, 1px --border. No color variants.) */}
         <div style={styles.nameRow}>
           <span style={styles.projectName}>{proj.name}</span>
-          <span
-            style={{
-              ...styles.statusPill,
-              backgroundColor: proj.pillBg,
-              color: proj.pillColor,
-              borderColor: proj.pillBorder,
-            }}
-          >
+          <span style={styles.statusPill}>
             {proj.status}
           </span>
         </div>
@@ -121,18 +116,12 @@ function ProjectCard({ proj, index, onClick }) {
         {/* Line 3: 1-line contextual explanation */}
         <p style={styles.contextSubtext}>{proj.contextSubtext}</p>
 
-        {/* Line 4: Action link with domain accent underline */}
+        {/* Line 4: Action link in --accent-text with underline in --accent */}
         <div style={styles.linkRow}>
-          <span
-            style={{
-              ...styles.linkText,
-              textDecorationColor: proj.accentColor,
-            }}
-            className="bespoke-link-text"
-          >
+          <span style={styles.linkText} className="bespoke-link-text">
             Read the case study
           </span>
-          <span style={{ ...styles.arrowIcon, color: proj.accentColor }}>↗</span>
+          <span style={styles.arrowIcon}>↗</span>
         </div>
       </div>
     </motion.article>
@@ -344,7 +333,7 @@ const styles = {
   section: {
     position: 'relative',
     width: '100%',
-    background: '#FFFFFF',
+    background: 'var(--bg)',
     paddingTop: '80px',
     paddingBottom: '100px',
     boxSizing: 'border-box',
@@ -365,7 +354,7 @@ const styles = {
   sectionTitle: {
     fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
     fontWeight: '500',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.02em',
     margin: 0,
@@ -387,6 +376,13 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     cursor: 'pointer',
+    backgroundColor: 'var(--surface)',
+    border: '1px solid var(--border)',
+    borderRadius: '20px',
+    padding: '16px',
+    boxSizing: 'border-box',
+    boxShadow: '0 2px 8px rgba(20, 20, 20, 0.02)',
+    transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
   },
 
   // Visual Image Frame
@@ -398,6 +394,7 @@ const styles = {
     position: 'relative',
     border: '1px solid rgba(14, 14, 15, 0.08)',
     boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)',
+    contain: 'paint',
     transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
   },
   canvasPattern: {
@@ -454,7 +451,9 @@ const styles = {
     position: 'absolute',
     overflow: 'hidden',
     backgroundColor: '#FFFFFF',
-    transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
+    transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease',
+    willChange: 'transform',
+    transform: 'translateZ(0)',
     zIndex: 1,
   },
   mockupImg: {
@@ -477,6 +476,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     marginTop: '16px',
+    padding: '0 4px 4px 4px',
   },
   nameRow: {
     display: 'flex',
@@ -485,56 +485,61 @@ const styles = {
   },
   projectName: {
     fontSize: '13px',
-    fontWeight: '450',
-    color: '#4B5563',
+    fontWeight: '500',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.01em',
   },
   statusPill: {
     fontSize: '10.5px',
-    fontWeight: '450',
-    border: '1px solid transparent',
-    padding: '1px 7px',
+    fontWeight: '500',
+    backgroundColor: 'var(--chip)',
+    color: 'var(--ink)',
+    border: '1px solid var(--border)',
+    padding: '2px 8px',
     borderRadius: '100px',
     letterSpacing: '0.02em',
+    fontFamily: "var(--font-family-mono)",
   },
   metricHeadline: {
     fontSize: 'clamp(18px, 1.85vw, 22px)',
     fontWeight: '550',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.025em',
     lineHeight: '1.3',
-    margin: '7px 0 0 0',
+    margin: '8px 0 0 0',
   },
   contextSubtext: {
     fontSize: '13.5px',
-    fontWeight: '350',
-    color: '#6B7280',
+    fontWeight: '400',
+    color: 'var(--muted)',
     fontFamily: "var(--font-family-body)",
-    lineHeight: '1.55',
+    lineHeight: '1.6',
     margin: '6px 0 0 0',
   },
   linkRow: {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '4px',
-    marginTop: '11px',
+    gap: '5px',
+    marginTop: '12px',
     width: 'fit-content',
   },
   linkText: {
     fontSize: '13px',
-    fontWeight: '400',
-    color: '#18181B',
+    fontWeight: '500',
+    color: 'var(--accent-text)',
     fontFamily: "var(--font-family-body)",
     textDecoration: 'underline',
-    textUnderlineOffset: '3.5px',
-    textDecorationThickness: '1px',
-    transition: 'color 0.2s ease',
+    textDecorationColor: 'var(--accent)',
+    textUnderlineOffset: '4px',
+    textDecorationThickness: '1.5px',
+    transition: 'color 0.2s ease, text-decoration-color 0.2s ease',
   },
   arrowIcon: {
-    fontSize: '12px',
+    fontSize: '13px',
     lineHeight: '1',
+    color: 'var(--accent-text)',
     transition: 'transform 0.2s ease',
   },
 };

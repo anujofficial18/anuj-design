@@ -1,18 +1,15 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
-// Import Pages
 import Home from './pages/Home';
-import ProjectDetail from './pages/ProjectDetail';
-import SarthiAiCaseStudy from './pages/SarthiAiCaseStudy';
-import Playground from './pages/Playground';
-
-// Import Components
 import Navbar from './components/Navbar';
 import PageLoader from './components/PageLoader';
 
-import { DemoOne } from './components/ui/demo';
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const SarthiAiCaseStudy = lazy(() => import('./pages/SarthiAiCaseStudy'));
+const Playground = lazy(() => import('./pages/Playground'));
+const DemoOne = lazy(() => import('./components/ui/demo').then(({ DemoOne }) => ({ default: DemoOne })));
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -20,8 +17,9 @@ function AnimatedRoutes() {
   return (
     // AnimatePresence monitors components leaving the virtual DOM
     <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route 
+      <Suspense fallback={null}>
+        <Routes location={location} key={location.pathname}>
+        <Route
           path="/" 
           element={
             <motion.div
@@ -40,7 +38,8 @@ function AnimatedRoutes() {
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/demo" element={<DemoOne />} />
-      </Routes>
+        </Routes>
+      </Suspense>
     </AnimatePresence>
   );
 }
@@ -65,7 +64,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     position: 'relative',
-    background: '#FFFFFF', // Same uniform background as the content column
+    background: 'var(--bg)',
     overflowX: 'hidden',
   }
 };

@@ -1,29 +1,60 @@
 import React from 'react';
-import Hero from '../components/Hero';
-import Ticker from '../components/Ticker';
-import MyWork from '../components/MyWork';
+// Main Hero temporarily hidden — restore import & block below when ready
+// import Hero from '../components/Hero';
+import TerraceHeroSection from '../components/TerraceHeroSection';
+import SelectedWorkCards from '../components/SelectedWorkCards';
+import { VelocityScroll } from '@/components/ui/scroll-based-velocity';
 import AboutEditorial from '../components/AboutEditorial';
-import DesignShowcase from '../components/DesignShowcase';
+import DesignArchiveV2 from '../components/DesignArchiveV2';
+import Footer from '../components/Footer';
 
 export default function Home() {
   return (
     <main style={styles.homeContainer}>
-      {/* ── Hero section: Full width edge-to-edge ── */}
+      {/* Main Hero temporarily hidden for now:
       <div className="hero-full-bleed">
         <Hero />
       </div>
+      */}
 
-      {/* ── Ticker: 100VW full width across the entire viewport ── */}
-      <div className="ticker-full-bleed">
-        <Ticker />
+      {/* ── Editorial Terrace Showcase Section (using main hero text, with embedded marquee) ── */}
+      <div className="hero-full-bleed">
+        <TerraceHeroSection />
       </div>
 
-      {/* ── Main content sections framed inside 70% column with boundary lines ── */}
+      {/* ── Selected Work inside 70% column ── */}
       <div className="main-content-column">
-        <MyWork />
-        <AboutEditorial />
-        <DesignShowcase />
+        <SelectedWorkCards />
       </div>
+
+      {/* ── Velocity Scroll: Full width edge-to-edge after Selected Work ── */}
+      <div
+        className="ticker-full-bleed bg-white py-6 sm:py-10"
+        style={{
+          maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+        }}
+      >
+        <VelocityScroll
+          text="Figma · Framer · Sketch · Adobe XD · Maze · Notion · Zeplin · Lottie · Principle ·"
+          secondaryText="React · Next.js · JavaScript · HTML · CSS · Git · Linear · Jira · Claude · ChatGPT ·"
+          default_velocity={2.5}
+          className="font-[family-name:var(--font-family-heading)] text-3xl leading-[1.2] font-medium tracking-[-0.03em] text-[#0B1E36] sm:text-5xl lg:text-6xl"
+        />
+      </div>
+
+      {/* ── About & Experience inside 70% column ── */}
+      <div className="main-content-column">
+        <AboutEditorial />
+      </div>
+
+      {/* ── Design Archive v2: Full width edge-to-edge ── */}
+      <div className="hero-full-bleed">
+        <DesignArchiveV2 />
+      </div>
+
+      {/* ── Footer: Full width charcoal strip (30% palette) ── */}
+      <Footer />
     </main>
   );
 }
@@ -32,7 +63,7 @@ const styles = {
   homeContainer: {
     width: '100%',
     position: 'relative',
-    background: '#FFFFFF',
+    background: 'var(--bg)',
     minHeight: '100vh',
     display: 'flex',
     flexDirection: 'column',

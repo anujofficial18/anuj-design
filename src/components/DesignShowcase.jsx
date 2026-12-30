@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Import All Real High-Fidelity UI Design Work Assets
-import img1 from '../assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
-import img2 from '../assets/Bison-portfolio-work/Frame 1321316410.jpg';
-import img3 from '../assets/Bison-portfolio-work/LEAP.png';
-import img4 from '../assets/Bison-portfolio-work/Frame 1321316411.jpg';
-import img5 from '../assets/Bison-portfolio-work/Login.jpeg';
-import img6 from '../assets/Bison-portfolio-work/Entitlements 363.jpeg';
-import img7 from '../assets/Bison-portfolio-work/Frame 84.jpg';
-import img8 from '../assets/Bison-portfolio-work/Frame 85.jpg';
-import img9 from '../assets/Bison-portfolio-work/ScholarShield Step.png';
-import img10 from '../assets/Bison-portfolio-work/Frame 1321316447.png';
-import img11 from '../assets/Bison-portfolio-work/Frame 1321316449.png';
-import img12 from '../assets/Bison-portfolio-work/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
-import img13 from '../assets/Bison-portfolio-work/Untitled-mockup (10) 1.png';
+// Import High-Fidelity UI Design Work Assets (Optimized for smooth 60fps horizontal reel)
+import img1 from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
+import img2 from '../assets/Bison-portfolio-work/optimized/Frame 1321316410.jpg';
+import img3 from '../assets/Bison-portfolio-work/optimized/LEAP.png';
+import img4 from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
+import img5 from '../assets/Bison-portfolio-work/optimized/Login.jpeg';
+import img6 from '../assets/Bison-portfolio-work/optimized/Entitlements 363.jpeg';
+import img7 from '../assets/Bison-portfolio-work/optimized/Frame 84.jpg';
+import img8 from '../assets/Bison-portfolio-work/optimized/Frame 85.jpg';
+import img9 from '../assets/Bison-portfolio-work/optimized/ScholarShield Step.png';
+import img10 from '../assets/Bison-portfolio-work/optimized/Frame 1321316447.png';
+import img11 from '../assets/Bison-portfolio-work/optimized/Frame 1321316449.png';
+import img12 from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
+import img13 from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
 
 export default function DesignShowcase() {
   const [activeArtwork, setActiveArtwork] = useState(null);
@@ -134,6 +134,7 @@ function FrameCard({ frame, onClick }) {
             transform: hovered ? 'scale(1.035)' : 'scale(1)',
           }}
           loading="lazy"
+          decoding="async"
           draggable="false"
         />
 
@@ -171,8 +172,7 @@ const styles = {
     width: '100%',
     paddingTop: 'clamp(70px, 8vh, 90px)',
     paddingBottom: 'clamp(70px, 8vh, 90px)',
-    background: '#FFFFFF',
-    borderTop: '1px solid rgba(14,14,15,0.08)',
+    background: 'var(--bg)',
     position: 'relative',
     overflow: 'hidden',
   },
@@ -191,7 +191,7 @@ const styles = {
   title: {
     fontSize: 'clamp(1.5rem, 2.2vw, 1.95rem)',
     fontWeight: '500',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.02em',
     margin: 0,
@@ -221,8 +221,8 @@ const styles = {
     borderRadius: '16px',
     overflow: 'hidden',
     position: 'relative',
-    background: '#F4F4F5',
-    border: '1px solid rgba(14,14,15,0.08)',
+    background: 'var(--surface)',
+    border: '1px solid var(--border)',
   },
   frameImg: {
     width: '100%',
@@ -275,7 +275,7 @@ const styles = {
   frameMetaTitle: {
     fontSize: '0.88rem',
     fontWeight: '500',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.01em',
     lineHeight: 1.3,
@@ -286,7 +286,7 @@ const styles = {
     position: 'fixed',
     inset: 0,
     zIndex: 9999,
-    background: 'rgba(10, 10, 12, 0.88)',
+    background: 'rgba(28, 28, 30, 0.88)',
     backdropFilter: 'blur(16px)',
     display: 'flex',
     alignItems: 'center',
@@ -298,10 +298,11 @@ const styles = {
     maxWidth: '920px',
     maxHeight: '90vh',
     width: '100%',
-    background: '#FFFFFF',
+    background: 'var(--surface)',
     borderRadius: '20px',
     overflow: 'hidden',
     boxShadow: '0 32px 80px rgba(0, 0, 0, 0.4)',
+    border: '1px solid var(--border)',
     display: 'flex',
     flexDirection: 'column',
   },
@@ -329,7 +330,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: '#F4F4F5',
+    background: 'var(--bg)',
   },
   lightboxImg: {
     width: '100%',
@@ -342,13 +343,13 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    background: '#FFFFFF',
-    borderTop: '1px solid rgba(14, 14, 15, 0.08)',
+    background: 'var(--surface)',
+    borderTop: '1px solid var(--border)',
   },
   lbTitle: {
     fontSize: '1rem',
     fontWeight: '500',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     margin: 0,
     fontFamily: "var(--font-family-heading)",
   },

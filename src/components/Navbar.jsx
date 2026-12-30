@@ -8,8 +8,6 @@ export default function Navbar() {
   const [activeTab, setActiveTab] = useState('Overview');
   const [isVisible, setIsVisible] = useState(true);
 
-  const [isHeroMode, setIsHeroMode] = useState(location.pathname === '/');
-
   const navItems = [
     { name: 'Overview', path: '/', isAnchor: true, targetId: 'home' },
     { name: 'My Work', path: '/', isAnchor: true, targetId: 'work' },
@@ -30,15 +28,6 @@ export default function Navbar() {
         setIsVisible(true);
       }
       lastY = currentY;
-
-      // When on the homepage, check if within hero section
-      if (location.pathname === '/') {
-        const heroEl = document.getElementById('home');
-        const heroHeight = heroEl ? heroEl.offsetHeight : 680;
-        setIsHeroMode(currentY < heroHeight - 140);
-      } else {
-        setIsHeroMode(false);
-      }
 
       if (location.pathname !== '/') {
         setActiveTab('');
@@ -93,85 +82,82 @@ export default function Navbar() {
   return (
     <motion.div 
       style={styles.navContainer}
-      initial={{ x: '-50%', y: 0 }}
-      animate={{ x: '-50%', y: isVisible ? 0 : -120 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ x: '-50%', y: 0, opacity: 1 }}
+      animate={{
+        x: '-50%',
+        y: isVisible ? 0 : -120,
+        opacity: isVisible ? 1 : 0,
+      }}
+      transition={{ type: 'spring', bounce: 0, duration: 0.45 }}
     >
       <nav style={{
         ...styles.navBar,
-        background: isHeroMode 
-          ? 'rgba(20, 26, 68, 0.42)' 
-          : 'rgba(255, 255, 255, 0.85)',
-        border: isHeroMode 
-          ? '1px solid rgba(255, 255, 255, 0.12)' 
-          : '1px solid rgba(17, 16, 17, 0.08)',
-        boxShadow: isHeroMode 
-          ? '0 12px 36px -8px rgba(10, 14, 45, 0.4)' 
-          : '0 4px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02)',
+        background: 'rgba(255, 255, 255, 0.70)',
+        border: '1px solid rgba(255, 255, 255, 0.72)',
+        boxShadow: '0 8px 32px -6px rgba(10, 26, 47, 0.14), 0 1px 0 rgba(255, 255, 255, 0.9) inset',
       }}>
         <div style={styles.brandBadge}>
           <span style={{
             ...styles.bisonIcon,
-            color: isHeroMode ? '#BCC4F1' : '#4F46E5',
+            color: 'var(--accent-text)',
           }}>✦</span>
           <span style={{
             ...styles.brandName,
-            color: isHeroMode ? '#FFFFFF' : '#0E0E0F',
+            color: 'var(--ink)',
           }}>Anuj Joshi</span>
         </div>
         <div style={{
           ...styles.navDivider,
-          background: isHeroMode ? 'rgba(255, 255, 255, 0.14)' : '#EAEAEA',
+          background: 'rgba(11, 30, 54, 0.12)',
         }} />
         {navItems.map((item) => {
           const isActive = activeTab === item.name;
-          const buttonColor = isHeroMode
-            ? (isActive ? '#FFFFFF' : 'rgba(228, 233, 250, 0.72)')
-            : (isActive ? '#0E0E0F' : '#666668');
+          const buttonColor = isActive ? 'var(--ink)' : 'var(--muted)';
 
           return (
-            <button
+            <motion.button
               key={item.name}
               onClick={() => handleNavClick(item)}
               style={{
                 ...styles.navButton,
                 color: buttonColor,
               }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', bounce: 0, duration: 0.2 }}
             >
               {isActive && (
                 <motion.div
                   layoutId="active-pill-studio"
                   style={{
                     ...styles.activePill,
-                    backgroundColor: isHeroMode 
-                      ? 'rgba(255, 255, 255, 0.14)' 
-                      : '#F4F4F6',
-                    border: isHeroMode 
-                      ? '1px solid rgba(255, 255, 255, 0.1)' 
-                      : 'none',
+                    backgroundColor: 'var(--chip)',
+                    border: '1px solid var(--border)',
                   }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
                 />
               )}
               <span style={styles.navText}>{item.name}</span>
-            </button>
+            </motion.button>
           );
         })}
         <div style={{
           ...styles.navDivider,
-          background: isHeroMode ? 'rgba(255, 255, 255, 0.14)' : '#EAEAEA',
+          background: 'rgba(11, 30, 54, 0.12)',
         }} />
-        <a 
+        <motion.a 
           href="mailto:anujofficial18@gmail.com"
           style={{
             ...styles.contactPill,
-            color: isHeroMode ? '#FFFFFF' : '#0E0E0F',
-            background: isHeroMode ? 'rgba(255, 255, 255, 0.1)' : '#F4F4F6',
-            border: isHeroMode ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid #EAEAEA',
+            color: 'var(--ink)',
+            background: 'transparent',
+            border: '1px solid rgba(11, 30, 54, 0.18)',
           }}
+          whileTap={{ scale: 0.95 }}
+          whileHover={{ background: 'var(--chip)', borderColor: 'var(--accent)' }}
+          transition={{ type: 'spring', bounce: 0, duration: 0.2 }}
         >
           <span>Connect ↗</span>
-        </a>
+        </motion.a>
       </nav>
     </motion.div>
   );
@@ -192,11 +178,10 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '3px',
-    backdropFilter: 'blur(20px) saturate(180%)',
-    WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+    backdropFilter: 'blur(28px) saturate(200%)',
+    WebkitBackdropFilter: 'blur(28px) saturate(200%)',
     padding: '5px 8px',
     borderRadius: '100px',
-    transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
   },
   brandBadge: {
     display: 'flex',

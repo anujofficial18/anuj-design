@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-muted: var(--chip);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+}
+
 @font-face {
   font-family: 'Stack Sans Headline';
   font-style: normal;
@@ -30,48 +38,49 @@
   --font-figtree: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-jetbrains: 'JetBrains Mono', monospace;
 
-  /* HSL Base Tokens for Premium Adaptability */
-  --hue-calm: 215;
-  --hue-joy: 206;
-  --hue-caution: 35;
-  --hue-regret: 360;
+  /* Pure White & Light Blue Design System */
+  --bg: #FFFFFF;               /* Pure white canvas background */
+  --surface: #FFFFFF;          /* Pure white elevated card surface */
+  --charcoal: #0A1A2F;         /* Deep Midnight Azure (30%: marquee strip, footer, nav pill) */
+  --graphite: #15325B;         /* Rich Sapphire Blue (secondary dark, active nav indicator) */
+  --ink: #0B1E36;              /* Primary text, high-contrast headings */
+  --muted: #526B88;            /* Slate blue body, captions, descriptions (WCAG AA compliant) */
+  --border: #DCE8F5;           /* Soft ice blue architectural boundary lines */
+  --accent: #2D8CEE;           /* Radiant Light Blue (10% fills & decoration) */
+  --accent-text: #0B69D4;      /* WCAG AA compliant vibrant light blue on white (>= 4.8:1) */
+  --accent-bright: #60B5FF;    /* Luminous electric sky blue for dark surfaces */
+  --chip: rgba(45, 140, 238, 0.08); /* Ice blue chips, tags and status pills background */
 
-  /* Color Palette (Aesthetic Soft Warm Grays & Clean Off-Whites) */
-  --bg-primary: #ffffff;      /* Pure white primary background */
-  --text-primary: #0e0e0f;    /* Sleek charcoal black */
-  --text-secondary: #5a5a5c;  /* Soft cool gray */
-  --text-tertiary: #929296;   /* Muted accent gray */
-  --border-light: #e4e3e0;    /* Soft elegant border */
-  --card-white: #ffffff;      /* Perfect card white */
-  
-  /* RazorSense Emotional States ("every state a feeling") */
-  --state-calm: hsl(var(--hue-calm), 16%, 45%);
-  --state-calm-light: hsl(var(--hue-calm), 24%, 94%);
-  
-  --state-joy: hsl(var(--hue-joy), 88%, 54%);
-  --state-joy-light: hsl(var(--hue-joy), 80%, 95%);
-  --state-joy-rgb: 31, 144, 255;
-  
-  --state-caution: hsl(var(--hue-caution), 92%, 52%);
-  --state-caution-light: hsl(var(--hue-caution), 100%, 95%);
-  
-  --state-regret: hsl(var(--hue-regret), 75%, 55%);
-  --state-regret-light: hsl(var(--hue-regret), 85%, 95%);
+  /* Legacy & Semantic Aliases mapped to Neutral System */
+  --bg-primary: var(--bg);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-tertiary: var(--muted);
+  --border-light: var(--border);
+  --card-white: var(--surface);
 
-  --state-intel: linear-gradient(135deg, hsl(270, 50%, 60%) 0%, var(--state-joy) 100%);
-  
-  /* Legacy Accents Mapping for Compatibility */
-  --accent-purple: var(--state-calm);
-  --accent-purple-light: var(--state-calm-light);
-  --accent-green: var(--state-joy);
-  --accent-green-light: var(--state-joy-light);
-  --accent-orange: var(--state-caution);
-  --accent-orange-light: var(--state-caution-light);
+  --state-calm: var(--muted);
+  --state-calm-light: var(--chip);
+  --state-joy: var(--ink);
+  --state-joy-light: var(--chip);
+  --state-joy-rgb: 20, 20, 20;
+  --state-caution: var(--accent-text);
+  --state-caution-light: var(--chip);
+  --state-regret: var(--ink);
+  --state-regret-light: var(--chip);
+  --state-intel: var(--graphite);
 
-  /* RazorSense Motion Curves ("every interaction a pulse") */
-  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);     /* Smooth ease out (anticipatory) */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* Alive spring (pulse feedback) */
-  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);    /* Slow elegant entrance */
+  --accent-purple: var(--muted);
+  --accent-purple-light: var(--chip);
+  --accent-green: var(--muted);
+  --accent-green-light: var(--chip);
+  --accent-orange: var(--accent);
+  --accent-orange-light: var(--chip);
+
+  /* Motion Curves */
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 
   --transition-smooth: all 0.5s var(--ease-fluid);
   --transition-bounce: all 0.6s var(--ease-spring);
@@ -79,14 +88,45 @@
 
   /* LOC (Line of Containment) Design System */
   --loc-width: clamp(340px, 70vw, 1200px);
-  --loc-line-color: rgba(14, 14, 15, 0.085);
+  --loc-line-color: var(--border);
 }
 
-/* Reset & Base */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  /* Reset & Base */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-family-body);
+    color: var(--ink);
+    background-color: var(--bg);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  html {
+    /* scroll-behavior: smooth removed — CSS smooth-scroll is not interruptible.
+       Smooth scrolling is handled via JS in Navbar for interruptibility. */
+    background-color: var(--bg);
+  }
+
+  /* Typography — letter-spacing is size-specific (Apple §15) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: 500;
+    color: var(--text-primary);
+    /* Base: large headings get tight tracking; overridden per size below */
+    letter-spacing: -0.025em;
+  }
+  h3, h4 { letter-spacing: -0.015em; }  /* mid-size: slightly less tight */
+  h5, h6 { letter-spacing: -0.005em; }  /* small: near-zero */
 }
 
 /* Hide native scrollbars utility */
@@ -96,34 +136,6 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-primary);
-}
-
-body {
-  font-family: var(--font-family-body);
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  overflow-x: hidden;
-  line-height: 1.5;
-}
-
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family-heading);
-  font-weight: 500;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
 }
 
 .type-label {
@@ -170,27 +182,29 @@ h1, h2, h3, h4, h5, h6 {
 
 .type-heading-sm {
   font-family: var(--font-family-heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em; /* 18px is too small for -0.02em — would feel cramped */
   font-size: 18px;
   font-weight: 400;
   line-height: 26px;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition-smooth);
-}
+/* Global Button, Link & Input Focus overrides for accessibility & fluid feedback */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+  }
 
-/* Global Button & Input Focus overrides for accessibility & fluid feedback */
-button, input, select, textarea {
-  font-family: inherit;
-}
+  button, input, select, textarea {
+    font-family: inherit;
+  }
 
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--state-joy);
-  outline-offset: 4px;
-  border-radius: 4px;
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--charcoal);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 }
 
 /* Custom Scrollbar */
@@ -200,17 +214,17 @@ button:focus-visible, a:focus-visible {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-light);
+  background: var(--border);
   border-radius: 10px;
   transition: var(--transition-smooth);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
+  background: var(--muted);
 }
 
 /* Animations */
@@ -232,9 +246,7 @@ button:focus-visible, a:focus-visible {
   max-width: 100%;
   height: 10vw;
   min-height: 64px;
-  border-top: 1px solid rgba(14, 14, 15, 0.08);
-  border-bottom: 1px solid rgba(14, 14, 15, 0.08);
-  background: var(--bg-primary);
+  background: #FFFFFF;
   position: relative;
   box-sizing: border-box;
 }
@@ -245,13 +257,15 @@ button:focus-visible, a:focus-visible {
   gap: clamp(24px, 3.5vw, 60px);
   animation: marquee 70s linear infinite;
   padding-left: 20px;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .marquee-item {
   font-family: var(--font-family-heading);
   font-size: clamp(1.4rem, 2.8vw, 3rem);
   font-weight: 450;
-  color: var(--text-primary);
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.2vw, 32px);
@@ -261,10 +275,31 @@ button:focus-visible, a:focus-visible {
 }
 
 .marquee-star {
-  color: var(--state-joy);
+  color: var(--accent-text);
   font-size: clamp(1.1rem, 2vw, 2.2rem);
   display: inline-flex;
   align-items: center;
+}
+
+.marquee-container--embedded {
+  height: auto;
+  min-height: 58px;
+  padding: 16px 0;
+}
+
+.marquee-container--embedded .marquee-content {
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.marquee-container--embedded .marquee-item {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.marquee-container--embedded .marquee-star {
+  font-size: 0.875rem;
 }
 
 /* Grid System */
@@ -286,22 +321,21 @@ button:focus-visible, a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--card-white);
-  border: 1px solid var(--border-light);
+  background-color: var(--chip);
+  border: 1px solid var(--border);
   padding: 6px 14px;
   border-radius: 100px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  color: var(--ink);
+  box-shadow: none;
   transition: var(--transition-bounce);
 }
 
 .badge:hover {
-  transform: translateY(-2px) scale(1.03);
-  border-color: var(--state-joy);
-  color: var(--text-primary);
-  box-shadow: 0 6px 16px rgba(var(--state-joy-rgb), 0.08);
+  transform: translateY(-2px);
+  border-color: var(--charcoal);
+  color: var(--ink);
 }
 
 .title-reveal {
@@ -359,6 +393,15 @@ button:focus-visible, a:focus-visible {
   box-shadow: 0 22px 48px -6px rgba(67, 56, 202, 0.22), 0 0 0 1px rgba(99, 102, 241, 0.2) !important;
 }
 
+.bespoke-project-card {
+  will-change: transform;
+}
+
+.bespoke-project-card:hover {
+  box-shadow: 0 16px 40px -8px rgba(10, 26, 47, 0.12), 0 6px 16px -4px rgba(10, 26, 47, 0.06);
+  border-color: rgba(45, 140, 238, 0.28);
+}
+
 .bespoke-project-card:hover .arrow-icon {
   transform: translate(2px, -2px);
 }
@@ -381,6 +424,7 @@ button:focus-visible, a:focus-visible {
   width: max-content;
   animation: scrollDesigns 60s linear infinite;
   will-change: transform;
+  transform: translateZ(0);
 }
 
 .designs-reel-wrapper:hover .designs-reel-track {
@@ -429,15 +473,15 @@ button:focus-visible, a:focus-visible {
 }
 
 .next-project-link:hover {
-  border-color: rgba(31, 144, 255, 0.4) !important;
+  border-color: var(--border) !important;
   transform: translateY(-2px);
   box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08) !important;
 }
 
 .next-project-link:hover .next-project-arrow-circle {
   transform: translateX(4px);
-  background-color: var(--state-joy-light) !important;
-  border-color: rgba(31, 144, 255, 0.3) !important;
+  background-color: var(--chip) !important;
+  border-color: var(--border) !important;
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -497,12 +541,9 @@ button:focus-visible, a:focus-visible {
   width: 70%;
   margin: 0 auto;
   position: relative;
-  background: #ffffff;
-  border-left: 1px solid rgba(14, 14, 15, 0.095);
-  border-right: 1px solid rgba(14, 14, 15, 0.095);
+  background: var(--bg);
   overflow: hidden;
   box-sizing: border-box;
-  min-height: 100vh;
 }
 
 .hero-full-bleed {
@@ -533,15 +574,30 @@ button:focus-visible, a:focus-visible {
   }
 }
 
+.hero-cta-primary {
+  background: var(--charcoal) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  transition: all 0.25s var(--ease-fluid) !important;
+}
+
+.hero-cta-primary:hover {
+  background: var(--graphite) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(10, 26, 47, 0.35) !important;
+}
+
 .hero-cta-dark:hover {
-  background: #1c2045 !important;
+  background: var(--graphite) !important;
   border-color: rgba(255, 255, 255, 0.3) !important;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.4) !important;
 }
 
 .hero-cta-light:hover {
-  background: #F0F4FF !important;
+  background: var(--graphite) !important;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.35) !important;
 }
@@ -565,4 +621,146 @@ button:focus-visible, a:focus-visible {
   }
 }
 
+/* ──────────────────────────────────────────────────────────────
+   PRESS FEEDBACK — pointer-down states (Apple §1: Response)
+   Feedback must be instant on press, not just on hover
+   ────────────────────────────────────────────────────────────── */
+.hero-cta-primary:active {
+  transform: scale(0.97) translateY(0) !important;
+  transition: transform 80ms ease-out !important;
+}
 
+.case-study-back-btn:active {
+  transform: scale(0.97) translateX(0) !important;
+  transition: transform 80ms ease-out !important;
+}
+
+.badge:active {
+  transform: scale(0.96) !important;
+  transition: transform 80ms ease-out !important;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   TERRACE FOLIAGE MOTION (Composite-only: transform & opacity)
+   ────────────────────────────────────────────────────────────── */
+@keyframes terraceLeafSway {
+  0% {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.1deg) translate3d(5px, 2px, 0);
+  }
+  100% {
+    transform: rotate(-0.6deg) translate3d(-2px, 1px, 0);
+  }
+}
+
+@keyframes terraceLeafSwayAlt {
+  0% {
+    transform: rotate(1.1deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.4deg) translate3d(-4px, 3px, 0);
+  }
+  100% {
+    transform: rotate(0.8deg) translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes terraceLeafFlutter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.92);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  38% {
+    transform: translate3d(110px, 68px, 0) rotate(36deg) scale(1);
+  }
+  68% {
+    transform: translate3d(210px, 148px, 0) rotate(-18deg) scale(0.96);
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(320px, 235px, 0) rotate(48deg) scale(0.9);
+  }
+}
+
+@keyframes terraceSunGlow {
+  0% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.44;
+    transform: scale(1.06);
+  }
+}
+
+.terrace-leaf-sway {
+  animation: terraceLeafSway 6.8s ease-in-out infinite alternate;
+}
+
+.terrace-leaf-sway-alt {
+  animation: terraceLeafSwayAlt 8.6s ease-in-out infinite alternate;
+}
+
+.terrace-leaf-drift {
+  animation: terraceLeafFlutter 14s linear infinite;
+}
+
+.terrace-sun-glow {
+  animation: terraceSunGlow 9s ease-in-out infinite alternate;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REDUCED MOTION — Apple §14: Accessibility
+   Replaces slides/springs/parallax with cross-fades.
+   Stops all continuously moving elements (marquee, reel).
+   ────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  /* Stop all keyframe animations */
+  .marquee-content,
+  .designs-reel-track,
+  .terrace-leaf-sway,
+  .terrace-leaf-sway-alt,
+  .terrace-leaf-drift,
+  .terrace-sun-glow {
+    animation: none !important;
+  }
+
+  .terrace-leaf-drift {
+    opacity: 0 !important;
+  }
+
+  /* Replace all transitions with instant or near-instant */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Framer Motion: override will-change to avoid GPU-layer cost */
+  [style*="will-change"] {
+    will-change: auto !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REDUCED TRANSPARENCY — Apple §14
+   Make translucent surfaces solid when user prefers it
+   ────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-transparency: reduce) {
+  nav {
+    background: var(--charcoal) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

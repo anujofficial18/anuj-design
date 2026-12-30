@@ -1,15 +1,30 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import anujPhoto from '../assets/Anuj.png';
-import BlueHourGradient from './BlueHourGradient';
+
+const CitronGradient = React.lazy(() => import('./Citron'));
+
+// Spring preset: critically damped, interruptible (Apple §4)
+const uiSpring = { type: 'spring', bounce: 0, duration: 0.3 };
 
 // ─── Main Hero Component ──────────────────────────────────────────────────────
 export default function Hero() {
   return (
     <>
       <section id="home" style={styles.heroSection}>
-        {/* Animated FeralUI "Blue hour" gradient background */}
-        <BlueHourGradient style={styles.heroGradient} />
+
+        {/* ── SILK PATTERN: light-blue (top) → white (bottom) ── */}
+        <div style={styles.gradientWrap} aria-hidden="true">
+          <React.Suspense fallback={null}>
+            <CitronGradient
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', aspectRatio: 'unset' }}
+            />
+          </React.Suspense>
+        </div>
+        {/* Glassmorphic frosted diffusion & specular light reflections */}
+        <div style={styles.glassmorphicOverlay} aria-hidden="true" />
+        {/* White fade overlay: transparent at top, solid white at bottom */}
+        <div style={styles.gradientOverlay} aria-hidden="true" />
 
         {/* ── HERO CONTENT ── */}
         <div style={styles.heroContainer} className="hero-container-flex">
@@ -32,7 +47,7 @@ export default function Hero() {
               Designing{' '}
               <span style={styles.italicAccent}>AI-native</span>{' '}
               fintech experiences with intention,{' '}
-              <span style={styles.italicAccent}>not decoration.</span>
+              <span style={styles.italicDecoration}>not decoration.</span>
             </motion.h1>
 
             {/* Bio without tags */}
@@ -59,12 +74,19 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
-              <a
+              <motion.a
                 href="/Anuj_Joshi_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={styles.ctaLight}
-                className="hero-cta-light"
+                style={styles.primaryCta}
+                className="hero-cta-primary"
+                whileHover={{
+                  y: -3,
+                  boxShadow: '0 14px 32px -4px rgba(10, 26, 47, 0.45)',
+                  background: 'var(--graphite)',
+                }}
+                whileTap={{ scale: 0.96, y: 0 }}
+                transition={uiSpring}
               >
                 <span>Download résumé</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 6 }}>
@@ -72,11 +94,11 @@ export default function Hero() {
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-              </a>
+              </motion.a>
             </motion.div>
           </motion.div>
 
-          {/* ── RIGHT COLUMN: Kishan-style Framed Portrait Card with Signature ── */}
+          {/* ── RIGHT COLUMN: Framed Portrait Card with Signature ── */}
           <motion.div
             style={styles.rightCol}
             className="hero-right-col"
@@ -124,20 +146,45 @@ const styles = {
     position: 'relative',
     width: '100%',
     minHeight: 'calc(100vh - 4vw)',
-    background: '#22265E',
+    background: '#FFFFFF',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
     boxSizing: 'border-box',
     paddingTop: '96px',
-    paddingBottom: '48px',
+    paddingBottom: '56px',
+    margin: 0,
   },
-  heroGradient: {
+  gradientWrap: {
     position: 'absolute',
     inset: 0,
     zIndex: 0,
+    opacity: 1,
     pointerEvents: 'none',
+    userSelect: 'none',
+    overflow: 'hidden',
+  },
+  glassmorphicOverlay: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: 1,
+    pointerEvents: 'none',
+    userSelect: 'none',
+    /* Frosted optical diffusion + specular diagonal glass glare */
+    backdropFilter: 'blur(7px) saturate(135%)',
+    WebkitBackdropFilter: 'blur(7px) saturate(135%)',
+    background: 'linear-gradient(130deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.10) 22%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.16) 78%, rgba(255, 255, 255, 0) 100%)',
+    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 95%)',
+    WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 95%)',
+  },
+  gradientOverlay: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: 1,
+    pointerEvents: 'none',
+    /* Completely clear across top and mid (glass pattern fully visible) → smooth transition to solid white at bottom */
+    background: 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.45) 75%, rgba(255,255,255,1.00) 100%)',
   },
   heroContainer: {
     position: 'relative',
@@ -163,7 +210,7 @@ const styles = {
     fontSize: 'clamp(2.1rem, 3.4vw, 3.1rem)',
     lineHeight: 1.15,
     fontWeight: '550',
-    color: '#FFFFFF',
+    color: 'var(--ink)',
     fontFamily: "var(--font-family-heading)",
     letterSpacing: '-0.025em',
     margin: 0,
@@ -171,19 +218,26 @@ const styles = {
   italicAccent: {
     fontStyle: 'italic',
     fontWeight: '550',
-    color: '#E4E9FA',
+    color: 'var(--accent-text)',
+    fontFamily: "var(--font-family-heading)",
+  },
+  italicDecoration: {
+    fontStyle: 'italic',
+    fontWeight: '550',
+    color: 'var(--ink)',
+    fontFamily: "var(--font-family-heading)",
   },
   bio: {
     fontSize: 'clamp(1.04rem, 1.28vw, 1.14rem)',
     lineHeight: 1.7,
-    color: 'rgba(235, 240, 255, 0.9)',
+    color: '#2E4A6A',
     margin: 0,
     fontFamily: "var(--font-family-body)",
     fontWeight: '400',
     maxWidth: '640px',
   },
   companyHighlight: {
-    color: '#FFFFFF',
+    color: 'var(--ink)',
     fontWeight: '600',
   },
   ctaRow: {
@@ -193,20 +247,22 @@ const styles = {
     alignItems: 'center',
     marginTop: '6px',
   },
-  ctaLight: {
+  primaryCta: {
     display: 'inline-flex',
     alignItems: 'center',
-    padding: '12px 24px',
-    background: '#FFFFFF',
-    color: '#1B1E4A',
+    padding: '12px 26px',
+    background: 'var(--charcoal)',
+    color: '#FFFFFF',
+    border: '1px solid rgba(255, 255, 255, 0.18)',
     borderRadius: '100px',
-    fontSize: '0.86rem',
+    fontSize: '0.88rem',
     fontWeight: '600',
     fontFamily: "var(--font-family-heading)",
     textDecoration: 'none',
     letterSpacing: '-0.01em',
-    boxShadow: '0 8px 20px -4px rgba(0,0,0,0.25)',
-    transition: 'all 0.2s ease',
+    boxShadow: '0 8px 24px -4px rgba(10, 26, 47, 0.35)',
+    transition: 'all 0.25s var(--ease-fluid)',
+    cursor: 'pointer',
   },
   rightCol: {
     display: 'flex',
@@ -221,9 +277,9 @@ const styles = {
     aspectRatio: '4 / 4.9',
     borderRadius: '26px',
     overflow: 'hidden',
-    boxShadow: '0 24px 60px -12px rgba(10, 14, 45, 0.5), 0 8px 24px -6px rgba(10, 14, 45, 0.3)',
-    border: '1px solid rgba(255, 255, 255, 0.14)',
-    background: '#2B2520',
+    boxShadow: '0 24px 60px -12px rgba(20, 20, 20, 0.18), 0 8px 24px -6px rgba(20, 20, 20, 0.1)',
+    border: '1px solid var(--border)',
+    background: 'var(--surface)',
   },
   photoImg: {
     display: 'block',

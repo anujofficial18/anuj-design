@@ -68,11 +68,6 @@ export default function PageLoader({ onComplete }) {
           }}
           style={styles.overlay}
         >
-          {/* Top subtle brand mark */}
-          <div style={styles.topBar}>
-            <span style={styles.brandTag}>✦ Anuj Joshi</span>
-          </div>
-
           {/* Centered Sentence Container (X and Y centered) */}
           <div style={styles.sentenceCenterContainer}>
             <h1 style={styles.sentenceHeading}>
@@ -94,6 +89,7 @@ export default function PageLoader({ onComplete }) {
                     style={{
                       ...styles.wordSpan,
                       fontStyle: word.italic ? 'italic' : 'normal',
+                      color: word.text === 'AI-native' ? 'var(--accent-text)' : 'var(--ink)',
                     }}
                   >
                     {word.text}
@@ -102,13 +98,6 @@ export default function PageLoader({ onComplete }) {
                 );
               })}
             </h1>
-          </div>
-
-          {/* Bottom subtle progress / status */}
-          <div style={styles.bottomBar}>
-            <span style={styles.counterText}>
-              {String(Math.min(visibleIndex + 1, WORDS.length)).padStart(2, '0')} / {String(WORDS.length).padStart(2, '0')}
-            </span>
           </div>
         </motion.div>
       )}
@@ -123,28 +112,15 @@ const styles = {
     left: 0,
     width: '100vw',
     height: '100vh',
-    background: '#FFFFFF',
+    background: 'var(--bg)',
     zIndex: 99999,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '36px 32px',
+    justifyContent: 'center',
+    padding: '36px 24px',
     userSelect: 'none',
     pointerEvents: 'auto',
-  },
-  topBar: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  brandTag: {
-    fontFamily: "var(--font-family-mono)",
-    fontSize: '0.74rem',
-    fontWeight: '400',
-    textTransform: 'uppercase',
-    letterSpacing: '0.08em',
-    color: '#929296',
   },
   sentenceCenterContainer: {
     display: 'flex',
@@ -154,13 +130,12 @@ const styles = {
     width: '100%',
     maxWidth: '860px',
     padding: '0 24px',
-    flex: 1,
   },
   sentenceHeading: {
     fontFamily: "var(--font-family-heading)",
     fontSize: 'clamp(1.85rem, 3.4vw, 2.75rem)',
     fontWeight: '450',
-    color: '#0e0e0f',
+    color: 'var(--ink)',
     letterSpacing: '-0.025em',
     lineHeight: 1.28,
     margin: 0,
@@ -170,17 +145,5 @@ const styles = {
   wordSpan: {
     display: 'inline-block',
     whiteSpace: 'pre',
-  },
-  bottomBar: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  counterText: {
-    fontFamily: "var(--font-family-mono)",
-    fontSize: '0.74rem',
-    fontWeight: '400',
-    letterSpacing: '0.08em',
-    color: '#B0B0B4',
   },
 };

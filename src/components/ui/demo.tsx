@@ -4,19 +4,19 @@ import {
   GridItem, 
 } from "@/components/ui/infinite-drag-scroll";
 
-// Import Real Bisonworkz Studio Portfolio Work Assets
-import bison1 from '@/assets/Bison-portfolio-work/Entitlements 363.jpeg';
-import bison2 from '@/assets/Bison-portfolio-work/Frame 1321316410.jpg';
-import bison3 from '@/assets/Bison-portfolio-work/Frame 1321316411.jpg';
-import bison4 from '@/assets/Bison-portfolio-work/Frame 1321316447.png';
-import bison5 from '@/assets/Bison-portfolio-work/Frame 1321316449.png';
-import bison6 from '@/assets/Bison-portfolio-work/Frame 84.jpg';
-import bison7 from '@/assets/Bison-portfolio-work/Frame 85.jpg';
-import bison8 from '@/assets/Bison-portfolio-work/LEAP.png';
-import bison9 from '@/assets/Bison-portfolio-work/Login.jpeg';
-import bison10 from '@/assets/Bison-portfolio-work/Pricing Editor Entitlement Hierarchy.png';
-import bison11 from '@/assets/Bison-portfolio-work/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
-import bison12 from '@/assets/Bison-portfolio-work/Untitled-mockup (10) 1.png';
+// Import Optimized Bisonworkz Studio Portfolio Work Assets
+import bison1 from '@/assets/Bison-portfolio-work/optimized/Entitlements 363.jpeg';
+import bison2 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316410.jpg';
+import bison3 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
+import bison4 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316447.png';
+import bison5 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316449.png';
+import bison6 from '@/assets/Bison-portfolio-work/optimized/Frame 84.jpg';
+import bison7 from '@/assets/Bison-portfolio-work/optimized/Frame 85.jpg';
+import bison8 from '@/assets/Bison-portfolio-work/optimized/LEAP.png';
+import bison9 from '@/assets/Bison-portfolio-work/optimized/Login.jpeg';
+import bison10 from '@/assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
+import bison11 from '@/assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
+import bison12 from '@/assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
 
 const images = [
   { id: 1, alt: "Entitlements & Permissions Architecture", src: bison1 },

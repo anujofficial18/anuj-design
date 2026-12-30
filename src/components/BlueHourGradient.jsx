@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
 // ─── FeralUI PRISM2 (Slats Crest) Math & Animation Engine ────────────────────────
-// Colors: STORM BLUE #22265E · CLEAR HANADA #3B4EA8 · PALE LAGOON #7785DE · GLASS INDIGO #BCC4F1 · ICE HANADA #E4E9FA
-
-const STOPS = ["#22265E", "#3B4EA8", "#7785DE", "#BCC4F1", "#E4E9FA"];
+// Colors: White & Light Blue Palette — #FFFFFF (top) · #D8EDFD · #7EC0F8 · #2888EC · #0A1A2F (bottom)
+const STOPS = ["#FFFFFF", "#D8EDFD", "#7EC0F8", "#2888EC", "#0A1A2F"];
 const q2 = 96;
 const h2 = 0.6;
 const fe = 20.75;
@@ -247,14 +246,14 @@ export default function BlueHourGradient({ style, speed = 24 }) {
   return (
     <div
       role="img"
-      aria-label="Blue hour animated gradient"
+      aria-label="White and light blue animated gradient"
       style={{
         position: 'absolute',
         inset: 0,
         overflow: 'hidden',
         pointerEvents: 'none',
         zIndex: 0,
-        background: '#22265E',
+        background: '#FFFFFF',
         ...style,
       }}
     >
