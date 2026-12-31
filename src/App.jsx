@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import Home from './pages/Home';
 import Navbar from './components/Navbar';
+import PageLoader from './components/PageLoader';
 import ProjectDetail from './pages/ProjectDetail';
 import SarthiAiCaseStudy from './pages/SarthiAiCaseStudy';
 import Playground from './pages/Playground';
@@ -41,11 +42,16 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const [loaderFinished, setLoaderFinished] = React.useState(false);
+
   return (
-    <div style={styles.appWrapper}>
-      <Navbar />
-      <AnimatedRoutes />
-    </div>
+    <>
+      {!loaderFinished && <PageLoader onComplete={() => setLoaderFinished(true)} />}
+      <div style={styles.appWrapper}>
+        <Navbar />
+        <AnimatedRoutes />
+      </div>
+    </>
   );
 }
 
