@@ -97,7 +97,7 @@ return (
 <span style={screenStyles.appTitle}>Application Journey</span>
 <span>❓</span>
 </div>
-<p style={screenStyles.subtext}>Complete application in 10 mins</p>
+<p style={screenStyles.subtext}>Complete application step by step</p>
 <div style={screenStyles.stepList}>
 <div style={{ ...screenStyles.stepCard, borderLeft: '4px solid var(--accent-green)' }}>
 <div style={screenStyles.stepBulletDone}>✓</div>
@@ -135,7 +135,7 @@ case 'zet-credit':
 return (
 <div style={{ ...screenStyles.screenContainer, background: '#fcfbfa' }}>
 <div style={screenStyles.badgePurple}>CREDIT BUILDER MEMBERSHIP</div>
-<h4 style={screenStyles.creditMainHeading}>BUILD 700+ CREDIT SCORE IN 30 DAYS</h4>
+<h4 style={screenStyles.creditMainHeading}>GUIDED CREDIT SCORE BUILDER</h4>
 
 <div style={screenStyles.gaugeWrapper}>
 <div style={screenStyles.circularGauge}>
@@ -148,16 +148,16 @@ return (
 
 <div style={screenStyles.statsGrid}>
 <div style={screenStyles.statBox}>
-<span style={screenStyles.statNum}>30 Days</span>
-<span style={screenStyles.statLabel}>Duration</span>
+<span style={screenStyles.statNum}>Guided</span>
+<span style={screenStyles.statLabel}>Milestones</span>
 </div>
 <div style={screenStyles.statBox}>
 <span style={screenStyles.statNum}>₹99</span>
 <span style={screenStyles.statLabel}>One-time Fee</span>
 </div>
 <div style={screenStyles.statBox}>
-<span style={screenStyles.statNum}>100%</span>
-<span style={screenStyles.statLabel}>Success Rate</span>
+<span style={screenStyles.statNum}>Live</span>
+<span style={screenStyles.statLabel}>Score Track</span>
 </div>
 </div>
 

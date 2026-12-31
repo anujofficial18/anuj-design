@@ -2,19 +2,19 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Import High-Fidelity UI Design Work Assets (Optimized for smooth 60fps horizontal reel)
-import img1 from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
-import img2 from '../assets/Bison-portfolio-work/optimized/Frame 1321316410.jpg';
-import img3 from '../assets/Bison-portfolio-work/optimized/LEAP.png';
-import img4 from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
-import img5 from '../assets/Bison-portfolio-work/optimized/Login.jpeg';
-import img6 from '../assets/Bison-portfolio-work/optimized/Entitlements 363.jpeg';
-import img7 from '../assets/Bison-portfolio-work/optimized/Frame 84.jpg';
-import img8 from '../assets/Bison-portfolio-work/optimized/Frame 85.jpg';
-import img9 from '../assets/Bison-portfolio-work/optimized/ScholarShield Step.png';
-import img10 from '../assets/Bison-portfolio-work/optimized/Frame 1321316447.png';
-import img11 from '../assets/Bison-portfolio-work/optimized/Frame 1321316449.png';
-import img12 from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
-import img13 from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
+import img1 from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.webp';
+import img2 from '../assets/Bison-portfolio-work/optimized/Frame 1321316410.webp';
+import img3 from '../assets/Bison-portfolio-work/optimized/LEAP.webp';
+import img4 from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.webp';
+import img5 from '../assets/Bison-portfolio-work/optimized/Login.webp';
+import img6 from '../assets/Bison-portfolio-work/optimized/Entitlements 363.webp';
+import img7 from '../assets/Bison-portfolio-work/optimized/Frame 84.webp';
+import img8 from '../assets/Bison-portfolio-work/optimized/Frame 85.webp';
+import img9 from '../assets/Bison-portfolio-work/optimized/ScholarShield Step.webp';
+import img10 from '../assets/Bison-portfolio-work/optimized/Frame 1321316447.webp';
+import img11 from '../assets/Bison-portfolio-work/optimized/Frame 1321316449.webp';
+import img12 from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.webp';
+import img13 from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.webp';
 
 export default function DesignShowcase() {
   const [activeArtwork, setActiveArtwork] = useState(null);

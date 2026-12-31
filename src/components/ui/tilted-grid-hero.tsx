@@ -174,10 +174,23 @@ export function TiltedGridHero({
     return () => ro.disconnect();
   }, [tileHeight, aspectRatio, gap, bend]);
 
-  // Fetch every image up front. A tile picks up its next one just before
-  // it comes back into view, too late to start loading it then.
+  // Preload images only when the section approaches the viewport so below-the-fold strips stay lazy.
   React.useEffect(() => {
-    for (const { src } of images) new Image().src = src;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    let preloaded = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!preloaded && entries.some((entry) => entry.isIntersecting)) {
+          preloaded = true;
+          for (const { src } of images) new Image().src = src;
+          io.disconnect();
+        }
+      },
+      { rootMargin: "250px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [images]);
 
   const { columns, sweep, unit, limit } =
@@ -293,6 +306,8 @@ export function TiltedGridHero({
                     <img
                       src={img.src}
                       alt={k === 0 ? (img.alt ?? "") : ""}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                       className="absolute top-0 max-w-none object-cover"
                       style={{

@@ -3,20 +3,20 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import terraceWorkspaceBg from '../assets/terrace-workspace.jpg';
-import terraceLandscapeBg from '../assets/terrace-landscape.jpg';
+import terraceWorkspaceBg from '../assets/terrace-workspace.webp';
+import terraceLandscapeBg from '../assets/terrace-landscape.webp';
 
-import appTrackerPhoneImg from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
-import focusReadPhone1 from '../assets/phones/focusread-1.png';
-import focusReadPhone2 from '../assets/phones/focusread-2.png';
-import coursesPhone1 from '../assets/phones/courses-1.png';
-import coursesPhone2 from '../assets/phones/courses-2.png';
-import bulletinPhone1 from '../assets/phones/bulletin-1.png';
-import bulletinPhone2 from '../assets/phones/bulletin-2.png';
-import bulletinPhone3 from '../assets/phones/bulletin-3.png';
-import libraryPhone1 from '../assets/phones/library-1.png';
-import bookReservePhone1 from '../assets/phones/bookreserve-1.png';
-import bookReservePhone2 from '../assets/phones/bookreserve-2.png';
+import appTrackerPhoneImg from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.webp';
+import focusReadPhone1 from '../assets/phones/focusread-1.webp';
+import focusReadPhone2 from '../assets/phones/focusread-2.webp';
+import coursesPhone1 from '../assets/phones/courses-1.webp';
+import coursesPhone2 from '../assets/phones/courses-2.webp';
+import bulletinPhone1 from '../assets/phones/bulletin-1.webp';
+import bulletinPhone2 from '../assets/phones/bulletin-2.webp';
+import bulletinPhone3 from '../assets/phones/bulletin-3.webp';
+import libraryPhone1 from '../assets/phones/library-1.webp';
+import bookReservePhone1 from '../assets/phones/bookreserve-1.webp';
+import bookReservePhone2 from '../assets/phones/bookreserve-2.webp';
 
 const PROJECTS = [
   {
@@ -24,11 +24,11 @@ const PROJECTS = [
     number: '01',
     year: '2024',
     client: 'Swastika Investmart',
-    role: 'Lead Product Designer',
-    leadTitle: 'Sarthi AI Trade System.',
+    role: '',
+    leadTitle: 'Sarthi AI: help inside the trading terminal',
     introCopy:
-      "AI-powered support assistant docked inside Swastika Investmart's live trading terminal—diagnosing margin deficits, order rejects, and account workflows in under 3 seconds across web and mobile.",
-    highlights: ['42% fewer order reject tickets', '< 3s diagnostic response', '10,000+ active traders'],
+      'Explains margin shortfalls, rejected orders and account issues without the trader leaving the screen.',
+    highlights: ['Swastika Investmart', 'Conversational AI', 'Web & mobile'],
     href: '/project/sarthi-ai',
     backdrop: {
       image: terraceWorkspaceBg,
@@ -61,10 +61,10 @@ const PROJECTS = [
     year: '2025',
     client: 'ZET',
     role: 'Product Designer',
-    leadTitle: 'ZET Credit Simulator.',
+    leadTitle: 'ZET Credit Simulator',
     introCopy:
       'Goal-oriented credit score builder turning intimidating bureau reports into guided score simulations, actionable checklists, and daily progress milestones for first-time borrowers.',
-    highlights: ['+42 pts average score lift', '50K+ active users', '88% feature retention'],
+    highlights: ['ZET', 'Behavioral UX', 'Credit score builder'],
     href: '/project/zet-credit',
     backdrop: {
       image: terraceLandscapeBg,
@@ -85,7 +85,7 @@ const PROJECTS = [
       {
         title: 'Actionable Habit Loops',
         overview:
-          'Designed interactive score feedback loops rewarding timely repayments and credit utilization habits with clear projected point gains.',
+          'Designed interactive score feedback loops rewarding timely repayments and credit utilization habits with clear projected point guidance.',
         image: coursesPhone2,
         alt: 'ZET Credit habit loop phone mockup',
       },
@@ -97,10 +97,10 @@ const PROJECTS = [
     year: '2024',
     client: 'Moneyview',
     role: 'UX Research Intern',
-    leadTitle: 'Moneyview Field UXR.',
+    leadTitle: 'Moneyview Field UXR',
     introCopy:
-      'Twelve-city Bharat field ethnography uncovering vernacular cognitive friction during instant loan disbursals—reshaping fee transparency and regional onboarding for Tier 2 and Tier 3 borrowers.',
-    highlights: ['48% drop-off cut in Tier 2/3', '12 cities surveyed', '+35% trust index boost'],
+      'Field ethnography across Bharat uncovering vernacular cognitive friction during instant loan disbursals—reshaping fee transparency and regional onboarding for Tier 2 and Tier 3 borrowers.',
+    highlights: ['Moneyview', 'Field UX research', 'Regional onboarding'],
     href: '/project/moneyview-uxr',
     backdrop: {
       image: terraceWorkspaceBg,
@@ -114,7 +114,7 @@ const PROJECTS = [
       {
         title: 'Transparent Fee Breakdown',
         overview:
-          'Synthesized 45+ in-home user interviews into plain-language repayment schedules and clear fee breakdowns that eliminated hidden-charge anxiety.',
+          'Synthesized in-home user interviews into plain-language repayment schedules and clear fee breakdowns that addressed hidden-charge anxiety.',
         image: bulletinPhone2,
         alt: 'Moneyview transparent fee breakdown phone mockup',
       },
@@ -133,10 +133,10 @@ const PROJECTS = [
     year: '2024',
     client: 'Moneyview',
     role: 'UX Designer',
-    leadTitle: 'Moneyview Consent Hub.',
+    leadTitle: 'Moneyview Consent Hub',
     introCopy:
       'Privacy-first personal data control dashboard giving borrowers transparent, granular opt-in and revocation controls over bureau checks, SMS parsing, and bank statements under RBI guidelines.',
-    highlights: ['92% opt-in comprehension', '100% RBI compliance', '-40% privacy support tickets'],
+    highlights: ['Moneyview', 'Privacy & consent', 'RBI-aligned flows'],
     href: '/project/moneyview-data',
     backdrop: {
       image: terraceLandscapeBg,
@@ -150,7 +150,7 @@ const PROJECTS = [
       {
         title: 'Granular Permission Controls',
         overview:
-          'Replaced blanket consent walls with individual value-for-data permission cards explaining how each signal improves loan eligibility and rates.',
+          'Replaced blanket consent walls with individual value-for-data permission cards explaining how each signal supports eligibility and rates.',
         image: bookReservePhone1,
         alt: 'Moneyview granular permission control phone mockup',
       },
@@ -197,6 +197,7 @@ function ProjectShowcaseCard({ project }) {
           src={project.backdrop.image}
           alt=""
           loading="lazy"
+          decoding="async"
           draggable="false"
           className={`h-full w-full scale-110 object-cover opacity-55 blur-[22px] saturate-[1.08] ${project.backdrop.positionClass}`}
         />
@@ -219,6 +220,7 @@ function ProjectShowcaseCard({ project }) {
                 src={activeMedia.image}
                 alt={activeMedia.alt}
                 loading="lazy"
+                decoding="async"
                 draggable="false"
                 initial={
                   reduceMotion
@@ -265,16 +267,19 @@ function ProjectShowcaseCard({ project }) {
                 }
                 transition={contentTransition}
               >
-                <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium text-[#334155]">
-                  <span>{project.client}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{project.role}</span>
-                </div>
+                {project.role && (
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-[#334155]">
+                    <span>{project.client}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.role}</span>
+                  </div>
+                )}
 
-                <p className="text-[18px] leading-[1.58] tracking-[-0.015em] text-[#334155] sm:text-[21px]">
-                  <strong className="font-semibold text-[#0B1E36]">
-                    {project.leadTitle}
-                  </strong>{' '}
+                <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B1E36] sm:text-[24px]">
+                  {project.leadTitle}
+                </h3>
+
+                <p className="mt-2.5 text-[16px] leading-[1.6] tracking-[-0.01em] text-[#334155] sm:text-[18px]">
                   {project.introCopy}
                 </p>
 

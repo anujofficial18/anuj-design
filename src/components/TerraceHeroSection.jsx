@@ -1,5 +1,7 @@
 import React from 'react';
-import terraceWorkspace from '../assets/terrace-workspace.jpg';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import terraceWorkspace from '../assets/terrace-workspace.webp';
 import Ticker from './Ticker';
 
 const DRIFTING_LEAVES = [
@@ -221,7 +223,8 @@ export default function TerraceHeroSection() {
             src={terraceWorkspace}
             alt=""
             className="h-full w-full object-cover object-[24%_70%] sm:object-[center_65%]"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             draggable="false"
           />
 
@@ -310,33 +313,41 @@ export default function TerraceHeroSection() {
       <div className="relative z-10 flex min-h-[680px] flex-col justify-between sm:min-h-[760px] lg:min-h-[840px]">
         {/* Upper Centered Editorial Block */}
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-24 pb-48 text-center sm:px-8 sm:pt-28 sm:pb-60 lg:pt-32 lg:pb-72">
-          {/* Centered Serif Headline (from main Hero) */}
+          {/* Eyebrow */}
+          <p className="mb-4 text-xs font-medium tracking-[0.06em] text-[#3d3b36] uppercase sm:text-[13px]">
+            Anuj Joshi · Product Designer · Indore, India
+          </p>
+
+          {/* Centered Serif Headline */}
           <h1
             id="terrace-showcase-heading"
             style={{ fontFamily: 'var(--font-family-serif)' }}
             className="max-w-3xl text-[2.45rem] leading-[1.06] font-normal tracking-[-0.025em] text-[#171614] sm:text-[3.5rem] lg:text-[4.35rem]"
           >
-            Designing <span className="italic">AI-native</span> fintech experiences with intention,{' '}
-            <span className="italic">not decoration.</span>
+            I design AI and fintech products that make complex trading feel clear.
           </h1>
 
-          {/* Supporting Bio (from main Hero) */}
+          {/* Subheading */}
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#3d3b36] sm:text-[17px]">
-            I&apos;m Anuj Joshi, a product designer with 3+ years shipping high-stakes interfaces at{' '}
-            <strong className="font-semibold text-[#171614]">Pixela Studio</strong> and{' '}
-            <strong className="font-semibold text-[#171614]">Codiotic</strong>. I&apos;ve designed the{' '}
-            <strong className="font-semibold text-[#171614]">Sarthi AI</strong> trade assistant,
-            mutual fund onboarding platforms, and enterprise SaaS systems serving{' '}
-            <strong className="font-semibold text-[#171614]">10,000+ active traders</strong>.
+            3+ years in fintech and SaaS. Designed Sarthi AI, a support assistant inside Swastika
+            Investmart&apos;s trading terminal.
           </p>
 
-          {/* Primary Action */}
-          <div className="mt-7 flex items-center justify-center">
+          {/* Primary & Secondary Actions */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/project/sarthi-ai"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-white shadow-[0_14px_34px_-10px_rgba(23,22,20,0.32)] transition-colors hover:bg-[#2c2a26] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
+            >
+              <span>View Sarthi AI case study</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+
             <a
               href="/Anuj_Joshi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-white shadow-[0_14px_34px_-10px_rgba(23,22,20,0.32)] transition-colors hover:bg-[#2c2a26] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#171614]/18 bg-white/85 px-6 py-3 text-sm font-medium text-[#171614] shadow-[0_6px_18px_-8px_rgba(23,22,20,0.14)] backdrop-blur-sm transition-colors hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
             >
               <span>Download résumé</span>
               <svg

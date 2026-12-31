@@ -117,7 +117,7 @@ export default function SarthiAiCaseStudy() {
           >
             <div style={styles.metaItem}>
               <span style={styles.metaLabel}>Role</span>
-              <span style={styles.metaValue}>Lead Product Designer</span>
+              <span style={styles.metaValue}>Product Designer</span>
             </div>
 
             <div style={styles.metaDivider} />
@@ -265,7 +265,7 @@ export default function SarthiAiCaseStudy() {
                 Our initial iteration tested an open, unconstrained conversational text input. Traders experienced prompt paralysis, typed vague queries like "why stock fell?", or asked for speculative stock tips that triggered compliance rejections.
               </p>
               <p style={styles.bodyParagraph}>
-                Our second iteration pivoted to a rigid nested button tree. While 100% compliant, it felt robotic and forced users through 4–5 clicks just to check margin deficits. We synthesized these learnings into a hybrid contextual model: smart predictive action chips based on the trader's active screen, backed by natural-language query resolution.
+                Our second iteration pivoted to a rigid nested button tree. While compliant, it felt robotic and forced users through multiple clicks just to check margin deficits. We synthesized these learnings into a hybrid contextual model: smart predictive action chips based on the trader's active screen, backed by natural-language query resolution.
               </p>
             </div>
 
@@ -301,7 +301,7 @@ export default function SarthiAiCaseStudy() {
               When designing conversational fintech interfaces, the default instinct is to offer a blank chat bar. However, our usability evaluations proved that active traders under live market pressure strongly prefer 1-tap contextual chips (e.g. <em>"Why did my order reject?"</em>, <em>"Check available margin"</em>, <em>"Download contract note"</em>).
             </p>
             <p style={styles.bodyParagraph}>
-              By promoting structured intent chips directly tied to the user's active viewport, we eliminated typing latency, prevented compliance-violating speculative queries, and reduced average time-to-resolution by over 60% compared to free-form prompts. The open text field was retained as a secondary assistant for long-tail inquiries.
+              By promoting structured intent chips directly tied to the user's active viewport, we eliminated typing latency, prevented compliance-violating speculative queries, and streamlined time-to-resolution compared to free-form prompts. The open text field was retained as a secondary assistant for long-tail inquiries.
             </p>
           </div>
         </section>
@@ -485,7 +485,7 @@ export default function SarthiAiCaseStudy() {
               <span style={styles.nextProjectEyebrow}>Next Project →</span>
               <h3 style={styles.nextProjectTitle}>ZET — Credit Score Simulator</h3>
               <p style={styles.nextProjectDescription}>
-                Empowering users to build a 700+ credit score with gamified impact simulation.
+                Helping users understand credit factors and simulate how actions shape their credit score.
               </p>
             </div>
             <div style={styles.nextProjectArrowCircle}>

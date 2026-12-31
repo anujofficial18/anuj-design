@@ -5,18 +5,18 @@ import {
 } from "@/components/ui/infinite-drag-scroll";
 
 // Import Optimized Bisonworkz Studio Portfolio Work Assets
-import bison1 from '@/assets/Bison-portfolio-work/optimized/Entitlements 363.jpeg';
-import bison2 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316410.jpg';
-import bison3 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
-import bison4 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316447.png';
-import bison5 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316449.png';
-import bison6 from '@/assets/Bison-portfolio-work/optimized/Frame 84.jpg';
-import bison7 from '@/assets/Bison-portfolio-work/optimized/Frame 85.jpg';
-import bison8 from '@/assets/Bison-portfolio-work/optimized/LEAP.png';
-import bison9 from '@/assets/Bison-portfolio-work/optimized/Login.jpeg';
-import bison10 from '@/assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
-import bison11 from '@/assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
-import bison12 from '@/assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
+import bison1 from '@/assets/Bison-portfolio-work/optimized/Entitlements 363.webp';
+import bison2 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316410.webp';
+import bison3 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316411.webp';
+import bison4 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316447.webp';
+import bison5 from '@/assets/Bison-portfolio-work/optimized/Frame 1321316449.webp';
+import bison6 from '@/assets/Bison-portfolio-work/optimized/Frame 84.webp';
+import bison7 from '@/assets/Bison-portfolio-work/optimized/Frame 85.webp';
+import bison8 from '@/assets/Bison-portfolio-work/optimized/LEAP.webp';
+import bison9 from '@/assets/Bison-portfolio-work/optimized/Login.webp';
+import bison10 from '@/assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.webp';
+import bison11 from '@/assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.webp';
+import bison12 from '@/assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.webp';
 
 const images = [
   { id: 1, alt: "Entitlements & Permissions Architecture", src: bison1 },

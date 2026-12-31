@@ -18,7 +18,7 @@ const ROUTES = [
   '/project/moneyview-uxr',
   '/project/moneyview-data',
   '/playground',
-  '/demo',
+  '/designs',
 ]
 
 const template = fs.readFileSync(templatePath, 'utf-8')

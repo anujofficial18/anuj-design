@@ -4,21 +4,22 @@ export default function Ticker({ embedded = false, style: customStyle }) {
   const contentRef = useRef(null);
 
   const highlights = [
-    '3+ Years of Experience',
-    'Product Designer',
-    'Fintech & SaaS UX Specialist',
-    'UX Designer at Pixela UX/UI Studio',
-    'Ex-Codiotic Technologies',
-    'Sarthi AI Trade System',
-    'AI Product Design',
-    'Scalable Design Systems Architect',
-    '10,000+ Active Traders Served',
+    'AI product design',
+    'Native & web apps',
+    'Design systems',
+    'B.Tech CS',
     'Google UX Certified',
-    'Indore, India',
   ];
 
-  // Quadruple highlights list so -50% translateX loop is 100% seamless on all screen sizes
-  const marqueeItems = [...highlights, ...highlights, ...highlights, ...highlights];
+  // Repeat an even number of times (6x) so -50% translateX loop is seamless on wide viewports
+  const marqueeItems = [
+    ...highlights,
+    ...highlights,
+    ...highlights,
+    ...highlights,
+    ...highlights,
+    ...highlights,
+  ];
 
   // Apple §16 Agency: pause animation when tab is hidden (saves CPU/battery)
   // and on keyboard focus inside the ticker

@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import { SelectedWorkScroll, type SelectedWorkScrollProps } from "@/components/ui/selected-work-scroll";
-import sarthiAsset from "@/assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png";
-import zetCreditAsset from "@/assets/Bison-portfolio-work/optimized/LEAP.png";
-import moneyviewUxrAsset from "@/assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg";
-import moneyviewDataAsset from "@/assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg";
+import sarthiAsset from "@/assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.webp";
+import zetCreditAsset from "@/assets/Bison-portfolio-work/optimized/LEAP.webp";
+import moneyviewUxrAsset from "@/assets/Bison-portfolio-work/optimized/Frame 1321316411.webp";
+import moneyviewDataAsset from "@/assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.webp";
 
 const settings: SelectedWorkScrollProps = {
   projects: [
@@ -12,7 +12,7 @@ const settings: SelectedWorkScrollProps = {
       year: "2025",
       role: "Conversational AI · Trading Terminal",
       description:
-        "Autonomous AI assistant diagnosing margin deficits and order rejects in under 3 seconds for 10,000+ active traders.",
+        "Explains margin shortfalls, rejected orders and account issues without the trader leaving the screen.",
       image: sarthiAsset,
       alt: "Sarthi AI trading terminal entitlement hierarchy interface",
       href: "/project/sarthi-ai",
@@ -22,7 +22,7 @@ const settings: SelectedWorkScrollProps = {
       year: "2025",
       role: "Behavioral UX · Gamified Loops",
       description:
-        "Turned punitive credit score anxieties into actionable progress checklists and +42 pts average score lift.",
+        "Turned intimidating bureau reports into guided score simulations and actionable progress checklists.",
       image: zetCreditAsset,
       alt: "ZET Credit simulator interface",
       href: "/project/zet-credit",
@@ -30,9 +30,9 @@ const settings: SelectedWorkScrollProps = {
     {
       title: "Moneyview / Field UXR",
       year: "2024",
-      role: "Field Ethnography · 12-City Sprint",
+      role: "Field Ethnography · Regional Onboarding",
       description:
-        "Cut loan disbursal drop-off by 48% across Tier 2/3 regions by uncovering vernacular cognitive friction.",
+        "Field ethnography uncovering vernacular cognitive friction during instant loan disbursals across Tier 2/3 regions.",
       image: moneyviewUxrAsset,
       alt: "Moneyview field ethnography research funnel screens",
       href: "/project/moneyview-uxr",
@@ -40,9 +40,9 @@ const settings: SelectedWorkScrollProps = {
     {
       title: "Moneyview / Consent Hub",
       year: "2024",
-      role: "Regulatory Systems · RBI Compliance",
+      role: "Regulatory Systems · RBI Alignment",
       description:
-        "Transformed coercive blanket permissions into transparent value-for-data trade-offs with 92% comprehension.",
+        "Transformed coercive blanket permissions into transparent value-for-data permission controls.",
       image: moneyviewDataAsset,
       alt: "Moneyview Consent Hub on MacBook Pro",
       href: "/project/moneyview-data",

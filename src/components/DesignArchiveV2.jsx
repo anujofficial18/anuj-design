@@ -1,35 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { TiltedGridHero } from '@/components/ui/tilted-grid-hero';
-
-import img1 from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
-import img2 from '../assets/Bison-portfolio-work/optimized/Frame 1321316410.jpg';
-import img3 from '../assets/Bison-portfolio-work/optimized/LEAP.png';
-import img4 from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
-import img5 from '../assets/Bison-portfolio-work/optimized/Login.jpeg';
-import img6 from '../assets/Bison-portfolio-work/optimized/Entitlements 363.jpeg';
-import img7 from '../assets/Bison-portfolio-work/optimized/Frame 84.jpg';
-import img8 from '../assets/Bison-portfolio-work/optimized/Frame 85.jpg';
-import img9 from '../assets/Bison-portfolio-work/optimized/ScholarShield Step.png';
-import img10 from '../assets/Bison-portfolio-work/optimized/Frame 1321316447.png';
-import img11 from '../assets/Bison-portfolio-work/optimized/Frame 1321316449.png';
-import img12 from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
-import img13 from '../assets/Bison-portfolio-work/optimized/Untitled-mockup (10) 1.png';
-
-const ARCHIVE_IMAGES = [
-  { src: img1, alt: 'Pricing Editor & Entitlement Matrix' },
-  { src: img2, alt: 'Library & Book Reservation Interface' },
-  { src: img3, alt: 'LEAP — AI Financial Workspace' },
-  { src: img4, alt: 'Buletin Mobile News Flow' },
-  { src: img5, alt: 'Mobile Biometric Authentication' },
-  { src: img6, alt: 'Entitlements & Policy Controls' },
-  { src: img7, alt: 'Catalog & Discovery Interface' },
-  { src: img8, alt: 'FocusRead Reading Companion' },
-  { src: img9, alt: 'ScholarShield Step Onboarding Flow' },
-  { src: img10, alt: 'Notes & Voice Transcript Flow' },
-  { src: img11, alt: 'Design System Token Architecture' },
-  { src: img12, alt: 'Consent Hub MacBook Workspace' },
-  { src: img13, alt: 'App Tracker Responsive Screen' },
-];
+import { ARCHIVE_CAROUSEL_IMAGES } from '../data/designScreens';
 
 export default function DesignArchiveV2() {
   return (
@@ -39,7 +12,7 @@ export default function DesignArchiveV2() {
       className="w-full bg-white py-12 sm:py-16"
     >
       <TiltedGridHero
-        images={ARCHIVE_IMAGES}
+        images={ARCHIVE_CAROUSEL_IMAGES}
         speed={4.5}
         tileHeight={28}
         aspectRatio={16 / 10}
@@ -54,10 +27,23 @@ export default function DesignArchiveV2() {
             id="design-archive-v2-heading"
             className="text-balance text-3xl font-medium tracking-[-0.03em] text-[#0B1E36] sm:text-5xl"
           >
-            Design Archive v2
+            More screens I&apos;ve designed
           </h2>
+          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            Dashboards, mobile flows and design system work.
+          </p>
         </div>
       </TiltedGridHero>
+
+      <div className="mt-4 flex justify-center px-6">
+        <Link
+          to="/designs"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B1E36]/15 bg-white px-6 py-3 text-sm font-medium text-[#0B1E36] shadow-[0_8px_24px_-10px_rgba(11,30,54,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#0B1E36] hover:bg-[#F8FAFC] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+        >
+          <span>View all screens</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }

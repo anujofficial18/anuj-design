@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import anujPhoto from '../assets/Anuj.png';
+import anujPhoto from '../assets/Anuj.webp';
 
 const CitronGradient = React.lazy(() => import('./Citron'));
 
@@ -63,8 +63,7 @@ export default function Hero() {
               <span style={styles.companyHighlight}>Codiotic</span>.
               I've designed the{' '}
               <span style={styles.companyHighlight}>Sarthi AI</span>{' '}
-              trade assistant, mutual fund onboarding platforms, and enterprise SaaS systems serving{' '}
-              <span style={styles.companyHighlight}>10,000+ active traders</span>.
+              trade assistant, mutual fund onboarding platforms, and enterprise SaaS systems.
             </motion.p>
 
             {/* Action Row */}
@@ -110,6 +109,8 @@ export default function Hero() {
               <img
                 src={anujPhoto}
                 alt="Anuj Joshi — Product Designer"
+                loading="lazy"
+                decoding="async"
                 style={styles.photoImg}
                 draggable="false"
               />

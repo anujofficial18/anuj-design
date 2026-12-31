@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import anujPortrait from '../assets/Anuj.png';
+import anujPortrait from '../assets/Anuj.webp';
 
 // Bespoke Isometric Stacked Layers Icon with '+' (Matching Reference Photo 1)
 function StackedLayersIcon({ size = '0.88em' }) {
@@ -51,6 +51,8 @@ export default function AboutEditorial() {
             <img
               src={anujPortrait}
               alt="Anuj Joshi"
+              loading="lazy"
+              decoding="async"
               style={styles.avatarImage}
             />
           </div>
@@ -66,7 +68,7 @@ export default function AboutEditorial() {
           </h2>
         </motion.div>
 
-        {/* ================= EDITORIAL NARRATIVE (Photo 2) ================= */}
+        {/* ================= EDITORIAL NARRATIVE ================= */}
         <motion.div
           style={styles.editorialBody}
           initial={{ y: 28 }}
@@ -74,90 +76,32 @@ export default function AboutEditorial() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Friendly Greeting Header */}
-          <p style={styles.greetingText}>
-            Hi there 👋 ʕ•ᴥ•ʔ
+          <p style={styles.paragraph}>
+            I&apos;m a product designer with 3+ years in fintech and SaaS. I&apos;ve designed Sarthi AI for Swastika Investmart&apos;s trading terminal, along with mutual fund journeys and design systems. My computer science background helps me work closely with developers and design AI features that can actually be built.
           </p>
 
-          {/* Paragraph 1: Experience & Current Focus */}
           <p style={styles.paragraph}>
-            I'm a product designer with 3+ years of experience across design studios (
-            <a 
-              href="https://www.linkedin.com/company/pixela-ux-ui-studio/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            Currently at{' '}
+            <a
+              href="https://www.linkedin.com/company/pixela-ux-ui-studio/"
+              target="_blank"
+              rel="noopener noreferrer"
               style={styles.underlinedLink}
               className="editorial-link"
             >
               Pixela UX/UI Studio
             </a>
-            ) and product teams (
-            <a 
-              href="https://www.codiotic.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            . Previously at{' '}
+            <a
+              href="https://www.codiotic.com"
+              target="_blank"
+              rel="noopener noreferrer"
               style={styles.underlinedLink}
               className="editorial-link"
             >
               Codiotic Technologies
             </a>
-            ), building scalable fintech platforms and multi-tenant SaaS products.
-          </p>
-
-          {/* Paragraph 2: Domains & Products */}
-          <p style={styles.paragraph}>
-            Over the past years, I've designed and shipped complex digital systems across wealthtech, mutual fund onboarding, AI trade assistants (
-            <span style={styles.underlinedHighlight}>Sarthi AI</span>
-            ), enterprise authorization (
-            <span style={styles.underlinedHighlight}>Pricing & Entitlements</span>
-            ), biometric security, and identity verification (
-            <span style={styles.underlinedHighlight}>ScholarShield</span>
-            {' & '}
-            <span style={styles.underlinedHighlight}>DigiLocker</span>
-            ).
-          </p>
-
-          {/* Paragraph 3: Measurable Outcomes */}
-          <p style={styles.paragraph}>
-            My design architectures directly impact business metrics—delivering a{' '}
-            <span style={styles.underlinedHighlight}>+40% task completion lift</span> in financial workflows, 95% design-to-development code precision, and zero-to-one design system adoption across high-velocity engineering pods.
-          </p>
-
-          {/* Paragraph 4: Current Role */}
-          <p style={styles.paragraph}>
-            Now I'm UX Designer @{' '}
-            <a 
-              href="https://www.linkedin.com/company/pixela-ux-ui-studio/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              style={styles.underlinedLink}
-              className="editorial-link"
-            >
-              Pixela UX/UI Studio
-            </a>{' '}
-            and continue to consult high-growth fintech startups on user research, interactive prototyping, and component token architecture.
-          </p>
-
-          {/* Paragraph 5: Craft & Methodology */}
-          <p style={styles.paragraph}>
-            I bridge complex backend logic with intuitive, human-centered UI—crafting entitlement matrices, data-dense analytics tables, frictionless checkout flows, and WCAG-accessible Figma libraries.
-          </p>
-
-          {/* Paragraph 6: Education & Certifications */}
-          <p style={styles.paragraph}>
-            B.Tech in Computer Science & Engineering (
-            <span style={styles.underlinedHighlight}>IIST Indore</span>
-            ), Google UX Design Certified, and{' '}
-            <a 
-              href="https://growthschool.io" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              style={styles.underlinedLink}
-              className="editorial-link"
-            >
-              GrowthSchool
-            </a>{' '}
-            Product Design Fellow.
+            .
           </p>
         </motion.div>
 

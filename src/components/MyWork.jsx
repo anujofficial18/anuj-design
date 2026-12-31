@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 // Real High-Fidelity Project Visual Assets (Optimized for instant decoding & zero GPU memory bloat)
-import sarthiAsset from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.png';
-import zetCreditAsset from '../assets/Bison-portfolio-work/optimized/LEAP.png';
-import moneyviewUxrAsset from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.jpg';
-import moneyviewDataAsset from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.jpeg';
+import sarthiAsset from '../assets/Bison-portfolio-work/optimized/Pricing Editor Entitlement Hierarchy.webp';
+import zetCreditAsset from '../assets/Bison-portfolio-work/optimized/LEAP.webp';
+import moneyviewUxrAsset from '../assets/Bison-portfolio-work/optimized/Frame 1321316411.webp';
+import moneyviewDataAsset from '../assets/Bison-portfolio-work/optimized/Mockuuups Free Macbook Pro Space Gray mockup on the wooden table.webp';
 
 // ─── Bespoke Domain-Tailored Project Card ─────────────────────────────────────
 function ProjectCard({ proj, index, onClick }) {
@@ -142,7 +142,7 @@ export default function MyWork() {
       topLabelColor: '#38BDF8',
       rolePrefix: 'AI Terminal',
       roleHighlight: 'Designer',
-      roleSub: 'TRADING TERMINAL · 10K TRADERS',
+      roleSub: 'IN-APP TRADING TERMINAL ASSISTANT',
       roleSubColor: '#94A3B8',
       canvasBg: '#0B0F19',
       canvasBorder: 'rgba(56, 189, 248, 0.2)',
@@ -168,8 +168,8 @@ export default function MyWork() {
       pillBg: '#E0F2FE',
       pillColor: '#0284C7',
       pillBorder: '#BAE6FD',
-      metricHeadline: '42% reduction in order reject tickets',
-      contextSubtext: 'Autonomous AI assistant diagnosing margin deficits and order rejects in under 3 seconds.',
+      metricHeadline: 'In-app margin & order reject diagnostics',
+      contextSubtext: 'Explains margin shortfalls, rejected orders and account issues without the trader leaving the screen.',
       accentColor: '#0284C7',
       image: sarthiAsset,
     },
@@ -204,11 +204,11 @@ export default function MyWork() {
         borderRadius: '14px',
       },
       name: 'ZET Credit Simulator',
-      status: '50K+ Active',
+      status: 'Behavioral UX',
       pillBg: '#FFEDD5',
       pillColor: '#C2410C',
       pillBorder: '#FED7AA',
-      metricHeadline: '+42 pts average score lift across borrowers',
+      metricHeadline: 'Guided score checklists and habit loops',
       contextSubtext: 'Turned punitive credit score anxieties into actionable, rewarding game loops.',
       accentColor: '#EA580C',
       image: zetCreditAsset,
@@ -221,7 +221,7 @@ export default function MyWork() {
       label: 'FIELD ETHNOGRAPHY',
       topIcon: '◎',
       topLabelColor: '#15803D',
-      rolePrefix: '12-City',
+      rolePrefix: 'Bharat',
       roleHighlight: 'Field Lead',
       roleSub: 'IN-HOME BHARAT RESEARCH SPRINT',
       roleSubColor: '#4B5563',
@@ -249,7 +249,7 @@ export default function MyWork() {
       pillBg: '#DCFCE7',
       pillColor: '#15803D',
       pillBorder: '#86EFAC',
-      metricHeadline: '48% drop-off cut in Tier 2/3 regions',
+      metricHeadline: 'Clearer fee breakdown in Tier 2/3 regions',
       contextSubtext: 'Discovered vernacular cognitive friction at final loan disbursal through direct visits.',
       accentColor: '#16A34A',
       image: moneyviewUxrAsset,
@@ -264,7 +264,7 @@ export default function MyWork() {
       topLabelColor: '#4338CA',
       rolePrefix: 'Systems',
       roleHighlight: 'Architect',
-      roleSub: '100% RBI COMPLIANCE ARCHITECTURE',
+      roleSub: 'RBI-ALIGNED CONSENT ARCHITECTURE',
       roleSubColor: '#64748B',
       canvasBg: '#F8FAFC',
       canvasBorder: 'rgba(99, 102, 241, 0.18)',
@@ -290,7 +290,7 @@ export default function MyWork() {
       pillBg: '#EEF2FF',
       pillColor: '#4338CA',
       pillBorder: '#C7D2FE',
-      metricHeadline: '100% compliance with 92% comprehension',
+      metricHeadline: 'Granular RBI-aligned permission controls',
       contextSubtext: 'Transformed coercive blanket permissions into transparent value-for-data trade-offs.',
       accentColor: '#4F46E5',
       image: moneyviewDataAsset,

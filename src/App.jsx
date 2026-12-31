@@ -4,11 +4,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import Home from './pages/Home';
 import Navbar from './components/Navbar';
-import PageLoader from './components/PageLoader';
 import ProjectDetail from './pages/ProjectDetail';
 import SarthiAiCaseStudy from './pages/SarthiAiCaseStudy';
 import Playground from './pages/Playground';
-import { DemoOne } from './components/ui/demo';
+import Designs from './pages/Designs';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -35,23 +34,18 @@ function AnimatedRoutes() {
         <Route path="/sarthi-ai" element={<SarthiAiCaseStudy />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/playground" element={<Playground />} />
-        <Route path="/demo" element={<DemoOne />} />
+        <Route path="/designs" element={<Designs />} />
       </Routes>
     </AnimatePresence>
   );
 }
 
 export default function App() {
-  const [loaderFinished, setLoaderFinished] = React.useState(false);
-
   return (
-    <>
-      {!loaderFinished && <PageLoader onComplete={() => setLoaderFinished(true)} />}
-      <div style={styles.appWrapper}>
-        <Navbar />
-        <AnimatedRoutes />
-      </div>
-    </>
+    <div style={styles.appWrapper}>
+      <Navbar />
+      <AnimatedRoutes />
+    </div>
   );
 }
 
