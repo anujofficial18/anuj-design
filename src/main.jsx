@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import '@fontsource/tasa-orbiter/400.css'
 import '@fontsource/tasa-orbiter/500.css'
 import '@fontsource/tasa-orbiter/600.css'
@@ -10,8 +11,21 @@ import '@fontsource/instrument-serif/400-italic.css'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root')
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 )
+
+const currentPath = location.pathname.replace(/\/+$/, '') || '/'
+const prerenderedPath = document.documentElement.dataset.prerenderedPath
+
+if (rootEl.hasChildNodes() && prerenderedPath === currentPath) {
+  hydrateRoot(rootEl, app)
+} else {
+  rootEl.innerHTML = ''
+  createRoot(rootEl).render(app)
+}

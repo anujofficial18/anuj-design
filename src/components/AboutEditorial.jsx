@@ -41,8 +41,8 @@ export default function AboutEditorial() {
         {/* ================= HERO INTRO (Photo 1) ================= */}
         <motion.div
           style={styles.heroIntro}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -69,8 +69,8 @@ export default function AboutEditorial() {
         {/* ================= EDITORIAL NARRATIVE (Photo 2) ================= */}
         <motion.div
           style={styles.editorialBody}
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 28 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -165,8 +165,8 @@ export default function AboutEditorial() {
         <motion.div
           id="experience"
           className="mt-14 w-full max-w-[640px] text-left"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 28 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         >

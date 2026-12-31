@@ -1,26 +1,23 @@
-import React, { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import Home from './pages/Home';
 import Navbar from './components/Navbar';
-import PageLoader from './components/PageLoader';
-
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
-const SarthiAiCaseStudy = lazy(() => import('./pages/SarthiAiCaseStudy'));
-const Playground = lazy(() => import('./pages/Playground'));
-const DemoOne = lazy(() => import('./components/ui/demo').then(({ DemoOne }) => ({ default: DemoOne })));
+import ProjectDetail from './pages/ProjectDetail';
+import SarthiAiCaseStudy from './pages/SarthiAiCaseStudy';
+import Playground from './pages/Playground';
+import { DemoOne } from './components/ui/demo';
 
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    // AnimatePresence monitors components leaving the virtual DOM
-    <AnimatePresence mode="wait">
-      <Suspense fallback={null}>
-        <Routes location={location} key={location.pathname}>
+    // AnimatePresence initial={false} keeps SSR/first-paint at opacity: 1 while still animating route changes
+    <AnimatePresence initial={false} mode="wait">
+      <Routes location={location} key={location.pathname}>
         <Route
-          path="/" 
+          path="/"
           element={
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -30,7 +27,7 @@ function AnimatedRoutes() {
             >
               <Home />
             </motion.div>
-          } 
+          }
         />
         <Route path="/project/sarthi-ai" element={<SarthiAiCaseStudy />} />
         <Route path="/case-study/sarthi-ai" element={<SarthiAiCaseStudy />} />
@@ -38,23 +35,17 @@ function AnimatedRoutes() {
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/demo" element={<DemoOne />} />
-        </Routes>
-      </Suspense>
+      </Routes>
     </AnimatePresence>
   );
 }
 
 export default function App() {
-  const [loaderFinished, setLoaderFinished] = React.useState(false);
-
   return (
-    <Router>
-      {!loaderFinished && <PageLoader onComplete={() => setLoaderFinished(true)} />}
-      <div style={styles.appWrapper}>
-        <Navbar />
-        <AnimatedRoutes />
-      </div>
-    </Router>
+    <div style={styles.appWrapper}>
+      <Navbar />
+      <AnimatedRoutes />
+    </div>
   );
 }
 
@@ -66,6 +57,5 @@ const styles = {
     position: 'relative',
     background: 'var(--bg)',
     overflowX: 'hidden',
-  }
+  },
 };
-

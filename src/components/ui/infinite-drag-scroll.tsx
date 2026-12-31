@@ -24,7 +24,7 @@ const GridVariantContext = createContext<variants | undefined>(undefined);
 
 //Motion Variants
 const rowVariants = {
-  initial: { opacity: 0, scale: 0.3 },
+  initial: { opacity: 1, scale: 0.96 },
   animate: () => ({
     opacity: 1,
     scale: 1,

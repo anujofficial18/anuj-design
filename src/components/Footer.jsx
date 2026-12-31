@@ -35,12 +35,12 @@ function LinkedInSquareIcon() {
 }
 
 export default function Footer() {
-  const [timeString, setTimeString] = useState(() => formatIndoreTime(new Date()));
+  const [timeString, setTimeString] = useState('');
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setTimeString(formatIndoreTime(new Date()));
-    }, 1000);
+    const updateTime = () => setTimeString(formatIndoreTime(new Date()));
+    updateTime();
+    const id = window.setInterval(updateTime, 1000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-between gap-4 border-t border-[#E5E7EB] py-6 sm:flex-row sm:items-center sm:py-7">
           {/* Left: Live Local City & Time */}
           <p className="text-[13px] font-normal tracking-[0.02em] text-[#4B5563] tabular-nums">
-            INDORE, MP {timeString}
+            INDORE, MP{timeString ? ` ${timeString}` : ''}
           </p>
 
           {/* Right: Contact & Social Links with Colored Outline Icons */}

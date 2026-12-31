@@ -213,7 +213,7 @@ function ProjectShowcaseCard({ project }) {
         {/* ── Left Column: Standalone Phone Mockup (no bounding box, no text) ── */}
         <div className="flex items-center justify-center lg:col-span-5">
           <div className="relative flex h-[360px] w-full items-center justify-center sm:h-[420px]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.img
                 key={`${project.id}-step-${step}`}
                 src={activeMedia.image}
@@ -244,7 +244,7 @@ function ProjectShowcaseCard({ project }) {
 
         {/* ── Right Column: Step 0 = Intro → Arrow → Steps 1..N = Inside Screens & Overview ── */}
         <div className="flex min-h-[260px] flex-col justify-between gap-6 lg:col-span-7 lg:min-h-[300px]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             {isIntro ? (
               <motion.div
                 key="step-intro"

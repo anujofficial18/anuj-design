@@ -91,8 +91,8 @@ export default function SarthiAiCaseStudy() {
           {/* Project Title */}
           <motion.h1
             style={styles.projectTitle}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             Sarthi AI Chatbot
@@ -101,8 +101,8 @@ export default function SarthiAiCaseStudy() {
           {/* One-Line Role / Summary */}
           <motion.p
             style={styles.projectSummary}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             AI-powered support assistant for Swastika Investmart's trading platform — designed end-to-end conversational and UI flows.
@@ -111,8 +111,8 @@ export default function SarthiAiCaseStudy() {
           {/* Meta Row */}
           <motion.div
             style={styles.metaRow}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <div style={styles.metaItem}>
@@ -145,8 +145,8 @@ export default function SarthiAiCaseStudy() {
           {/* [PLACEHOLDER IMAGE: hero banner, full-width, 16:9] */}
           <motion.div
             style={styles.heroImageWrap}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
             <ImagePlaceholder

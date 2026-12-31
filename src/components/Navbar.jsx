@@ -82,7 +82,7 @@ export default function Navbar() {
   return (
     <motion.div 
       style={styles.navContainer}
-      initial={{ x: '-50%', y: 0, opacity: 1 }}
+      initial={false}
       animate={{
         x: '-50%',
         y: isVisible ? 0 : -120,
