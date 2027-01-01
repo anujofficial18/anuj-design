@@ -111,7 +111,7 @@ const styles = {
     top: 0,
     left: 0,
     width: '100vw',
-    height: '100vh',
+    height: '100svh',
     background: 'var(--bg)',
     zIndex: 99999,
     display: 'flex',

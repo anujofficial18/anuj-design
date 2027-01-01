@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 
 import Home from './pages/Home';
 import Navbar from './components/Navbar';
@@ -42,16 +42,18 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <div style={styles.appWrapper}>
-      <Navbar />
-      <AnimatedRoutes />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div style={styles.appWrapper}>
+        <Navbar />
+        <AnimatedRoutes />
+      </div>
+    </MotionConfig>
   );
 }
 
 const styles = {
   appWrapper: {
-    minHeight: '100vh',
+    minHeight: '100svh',
     display: 'flex',
     flexDirection: 'column',
     position: 'relative',

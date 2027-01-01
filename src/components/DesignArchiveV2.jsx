@@ -29,7 +29,7 @@ export default function DesignArchiveV2() {
           >
             More screens I&apos;ve designed
           </h2>
-          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
+          <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-base">
             Dashboards, mobile flows and design system work.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function DesignArchiveV2() {
       <div className="mt-4 flex justify-center px-6">
         <Link
           to="/designs"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B1E36]/15 bg-white px-6 py-3 text-sm font-medium text-[#0B1E36] shadow-[0_8px_24px_-10px_rgba(11,30,54,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#0B1E36] hover:bg-[#F8FAFC] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#0B1E36]/15 bg-white px-6 py-3 text-sm font-medium text-[#0B1E36] shadow-[0_8px_24px_-10px_rgba(11,30,54,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#0B1E36] hover:bg-[#F8FAFC] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
         >
           <span>View all screens</span>
           <ArrowUpRight size={15} aria-hidden="true" />

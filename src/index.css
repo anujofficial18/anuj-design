@@ -115,6 +115,17 @@
     /* scroll-behavior: smooth removed — CSS smooth-scroll is not interruptible.
        Smooth scrolling is handled via JS in Navbar for interruptibility. */
     background-color: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button, a, [role="button"], [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  button, [role="button"], [role="tab"] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   /* Typography — letter-spacing is size-specific (Apple §15) */
@@ -762,5 +773,146 @@
     background: var(--charcoal) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   MOBILE VIEWPORT RULES (320px – 767px)
+   Desktop (>= 768px) remains completely untouched.
+   ────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  .terrace-hero-stage {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.5rem) !important;
+  }
+
+  .designs-page-container {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.25rem) !important;
+  }
+
+  .about-editorial-section {
+    padding: 64px 20px !important;
+  }
+
+  .about-paragraph,
+  .mobile-body-16,
+  .sarthi-case-study-page p,
+  .project-detail-page p {
+    font-size: 16px !important;
+  }
+
+  .mobile-label-12,
+  .sarthi-case-study-page [style*="0.74rem"],
+  .sarthi-case-study-page [style*="0.72rem"],
+  .sarthi-case-study-page [style*="0.68rem"],
+  .playground-page [style*="0.65rem"] {
+    font-size: 12px !important;
+  }
+
+  /* ProjectDetail mobile stacking & wrapping */
+  .project-detail-hero {
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) 0 44px 0 !important;
+  }
+
+  .project-detail-content-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+    padding-top: 36px !important;
+  }
+
+  .project-detail-text-column {
+    gap: 36px !important;
+  }
+
+  .project-detail-metrics-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .project-detail-page,
+  .sarthi-case-study-page,
+  .playground-page {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Sarthi Case Study mobile spacing & grid overflow guard */
+  .sarthi-cs-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important;
+    padding-bottom: 40px !important;
+  }
+
+  .sarthi-cs-nav-row {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .sarthi-cs-pill {
+    font-size: 12px !important;
+  }
+
+  .sarthi-cs-meta-row {
+    padding: 16px !important;
+    gap: 16px !important;
+  }
+
+  .sarthi-cs-content {
+    padding-top: 40px !important;
+    gap: 48px !important;
+  }
+
+  .sarthi-cs-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  /* Playground mobile stacking so 320px–430px never scrolls horizontally */
+  .playground-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important;
+    padding-bottom: 36px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .playground-widgets {
+    gap: 32px !important;
+  }
+
+  .playground-card {
+    padding: 20px !important;
+  }
+
+  .playground-card-header {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .playground-contrast,
+  .playground-sketchpad {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .playground-sliders {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .playground-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .playground-pixel-grid {
+    width: min(100%, 272px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+
+  .playground-pixel-grid > div {
+    width: 100% !important;
+    height: 100% !important;
   }
 }

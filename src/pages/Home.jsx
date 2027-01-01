@@ -64,7 +64,7 @@ const styles = {
     width: '100%',
     position: 'relative',
     background: 'var(--bg)',
-    minHeight: '100vh',
+    minHeight: '100svh',
     display: 'flex',
     flexDirection: 'column',
     overflowX: 'hidden',

@@ -53,24 +53,24 @@ export default function Footer() {
             INDORE, MP{timeString ? ` ${timeString}` : ''}
           </p>
 
-          {/* Right: Contact & Social Links with Colored Outline Icons */}
+          {/* Right: Contact & Social Links with Colored Outline Icons (>= 44px tap targets) */}
           <nav
             aria-label="Footer contact links"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[14px] font-normal text-[#374151]"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-base font-normal text-[#374151] sm:text-[14px]"
           >
             <a
               href="mailto:anujofficial18@gmail.com"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
             >
               <Mail size={16} strokeWidth={1.8} className="shrink-0 text-[#EA580C]" aria-hidden="true" />
-              <span>anujofficial18@gmail.com</span>
+              <span className="break-all sm:break-normal">anujofficial18@gmail.com</span>
             </a>
 
             <a
               href="https://www.linkedin.com/in/ux-anuj"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
             >
               <LinkedInSquareIcon />
               <span>LinkedIn</span>
@@ -80,7 +80,7 @@ export default function Footer() {
               href="https://wa.me/916268366678"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
             >
               <MessageCircle size={16} strokeWidth={1.8} className="shrink-0 text-[#16A34A]" aria-hidden="true" />
               <span>WhatsApp</span>
@@ -90,7 +90,7 @@ export default function Footer() {
               href="/Anuj_Joshi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 transition-colors hover:text-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
             >
               <FileText size={16} strokeWidth={1.8} className="shrink-0 text-[#8B5CF6]" aria-hidden="true" />
               <span>Résumé</span>

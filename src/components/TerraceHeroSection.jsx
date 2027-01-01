@@ -311,8 +311,10 @@ export default function TerraceHeroSection() {
 
       {/* ── Main Content Stage ── */}
       <div className="relative z-10 flex min-h-[680px] flex-col justify-between sm:min-h-[760px] lg:min-h-[840px]">
-        {/* Upper Centered Editorial Block */}
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-24 pb-48 text-center sm:px-8 sm:pt-28 sm:pb-60 lg:pt-32 lg:pb-72">
+        {/* Upper Centered Editorial Block — padded for safe-area + mobile floating nav */}
+        <div
+          className="terrace-hero-stage mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-28 pb-40 text-center sm:px-8 sm:pt-28 sm:pb-56 lg:pt-32 lg:pb-72"
+        >
           {/* Eyebrow */}
           <p className="mb-4 text-xs font-medium tracking-[0.06em] text-[#3d3b36] uppercase sm:text-[13px]">
             Anuj Joshi · Product Designer · Indore, India
@@ -322,22 +324,22 @@ export default function TerraceHeroSection() {
           <h1
             id="terrace-showcase-heading"
             style={{ fontFamily: 'var(--font-family-serif)' }}
-            className="max-w-3xl text-[2.45rem] leading-[1.06] font-normal tracking-[-0.025em] text-[#171614] sm:text-[3.5rem] lg:text-[4.35rem]"
+            className="max-w-3xl break-words text-[2.2rem] leading-[1.08] font-normal tracking-[-0.025em] text-[#171614] sm:text-[3.5rem] lg:text-[4.35rem]"
           >
             I design AI and fintech products that make complex trading feel clear.
           </h1>
 
-          {/* Subheading */}
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#3d3b36] sm:text-[17px]">
+          {/* Subheading (16px minimum on mobile) */}
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#3d3b36] sm:text-[17px]">
             3+ years in fintech and SaaS. Designed Sarthi AI, a support assistant inside Swastika
             Investmart&apos;s trading terminal.
           </p>
 
-          {/* Primary & Secondary Actions */}
+          {/* Primary & Secondary Actions (>= 44px tap targets) */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/project/sarthi-ai"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-white shadow-[0_14px_34px_-10px_rgba(23,22,20,0.32)] transition-colors hover:bg-[#2c2a26] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#171614] px-6 py-3 text-sm font-medium text-white shadow-[0_14px_34px_-10px_rgba(23,22,20,0.32)] transition-colors hover:bg-[#2c2a26] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
             >
               <span>View Sarthi AI case study</span>
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -347,7 +349,7 @@ export default function TerraceHeroSection() {
               href="/Anuj_Joshi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#171614]/18 bg-white/85 px-6 py-3 text-sm font-medium text-[#171614] shadow-[0_6px_18px_-8px_rgba(23,22,20,0.14)] backdrop-blur-sm transition-colors hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#171614]/18 bg-white/85 px-6 py-3 text-sm font-medium text-[#171614] shadow-[0_6px_18px_-8px_rgba(23,22,20,0.14)] backdrop-blur-sm transition-colors hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171614]"
             >
               <span>Download résumé</span>
               <svg

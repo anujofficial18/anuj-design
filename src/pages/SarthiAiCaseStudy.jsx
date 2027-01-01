@@ -7,52 +7,14 @@ import {
   Sparkles,
   CheckCircle2,
   HelpCircle,
-  Clock,
-  ImageIcon
+  Clock
 } from 'lucide-react';
 
 /**
- * Reusable Image Placeholder Component
- * Adheres strictly to the existing typography and color system.
+ * Reusable Image Placeholder Component (hidden until real Sarthi screens are supplied).
  */
-function ImagePlaceholder({
-  label,
-  caption,
-  aspectRatio = '16/9',
-  height,
-  isFullWidth = true,
-  sublabel = 'High-Fidelity Figma Asset'
-}) {
-  return (
-    <div style={{ ...styles.placeholderWrapper, width: isFullWidth ? '100%' : '100%' }}>
-      <div
-        style={{
-          ...styles.placeholderCard,
-          aspectRatio: height ? undefined : aspectRatio,
-          minHeight: height || undefined
-        }}
-      >
-        <div style={styles.placeholderWatermark}>
-          <div style={styles.placeholderGridPattern} />
-        </div>
-
-        <div style={styles.placeholderContent}>
-          <div style={styles.placeholderBadgeRow}>
-            <span style={styles.placeholderTag}>[IMAGE PLACEHOLDER]</span>
-            <span style={styles.placeholderRatio}>{aspectRatio.replace('/', ':')}</span>
-          </div>
-
-          <div style={styles.placeholderIconRing}>
-            <ImageIcon size={22} style={styles.placeholderIcon} />
-          </div>
-
-          <p style={styles.placeholderLabel}>{label}</p>
-          <span style={styles.placeholderSublabel}>{sublabel}</span>
-        </div>
-      </div>
-      {caption && <p style={styles.placeholderCaption}>{caption}</p>}
-    </div>
-  );
+function ImagePlaceholder() {
+  return null;
 }
 
 export default function SarthiAiCaseStudy() {
@@ -63,26 +25,26 @@ export default function SarthiAiCaseStudy() {
   }, []);
 
   return (
-    <div style={styles.pageContainer}>
+    <div className="sarthi-case-study-page" style={styles.pageContainer}>
 
       {/* =========================================================
           1. HOOK / HEADER
       ========================================================= */}
-      <header style={styles.headerSection}>
+      <header className="sarthi-cs-header" style={styles.headerSection}>
         <div className="grid-container" style={styles.headerInner}>
 
           {/* Top Navigation Row */}
-          <div style={styles.navRow}>
+          <div className="sarthi-cs-nav-row" style={styles.navRow}>
             <button
               onClick={() => navigate(-1)}
               style={styles.backButton}
-              className="case-study-back-btn"
+              className="case-study-back-btn sarthi-cs-back-btn"
             >
               <ArrowLeft size={16} />
               <span>Back</span>
             </button>
 
-            <div style={styles.categoryPill}>
+            <div className="sarthi-cs-pill" style={styles.categoryPill}>
               <Sparkles size={13} style={{ color: 'var(--state-joy)' }} />
               <span>Fintech & AI Case Study</span>
             </div>
@@ -100,6 +62,7 @@ export default function SarthiAiCaseStudy() {
 
           {/* One-Line Role / Summary */}
           <motion.p
+            className="mobile-body-16"
             style={styles.projectSummary}
             initial={{ y: 14 }}
             animate={{ y: 0 }}
@@ -110,53 +73,41 @@ export default function SarthiAiCaseStudy() {
 
           {/* Meta Row */}
           <motion.div
+            className="sarthi-cs-meta-row"
             style={styles.metaRow}
             initial={{ y: 12 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <div style={styles.metaItem}>
-              <span style={styles.metaLabel}>Role</span>
-              <span style={styles.metaValue}>Product Designer</span>
+              <span className="mobile-label-12" style={styles.metaLabel}>Role</span>
+              <span className="mobile-body-16" style={styles.metaValue}>Product Designer</span>
             </div>
 
             <div style={styles.metaDivider} />
 
             <div style={styles.metaItem}>
-              <span style={styles.metaLabel}>Timeline</span>
-              <span style={styles.metaValue}>2024 · 4 Months</span>
+              <span className="mobile-label-12" style={styles.metaLabel}>Timeline</span>
+              <span className="mobile-body-16" style={styles.metaValue}>2024 · 4 Months</span>
             </div>
 
             <div style={styles.metaDivider} />
 
             <div style={styles.metaItem}>
-              <span style={styles.metaLabel}>Platform</span>
-              <span style={styles.metaValue}>Web Terminal & Mobile (iOS / Android)</span>
+              <span className="mobile-label-12" style={styles.metaLabel}>Platform</span>
+              <span className="mobile-body-16" style={styles.metaValue}>Web Terminal & Mobile (iOS / Android)</span>
             </div>
 
             <div style={styles.metaDivider} />
 
             <div style={styles.metaItem}>
-              <span style={styles.metaLabel}>Client</span>
-              <span style={styles.metaValue}>Swastika Investmart</span>
+              <span className="mobile-label-12" style={styles.metaLabel}>Client</span>
+              <span className="mobile-body-16" style={styles.metaValue}>Swastika Investmart</span>
             </div>
           </motion.div>
 
-          {/* [PLACEHOLDER IMAGE: hero banner, full-width, 16:9] */}
-          <motion.div
-            style={styles.heroImageWrap}
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ImagePlaceholder
-              label="Hero Banner: Sarthi AI In-App Chatbot Interface docked inside Swastika's active trading dashboard"
-              caption="Fig 1.0 — Sarthi AI docked companion panel providing non-intrusive market guidance and account diagnostics."
-              aspectRatio="16/9"
-              isFullWidth={true}
-              sublabel="Full-Width Hero Showcase (1920 × 1080)"
-            />
-          </motion.div>
+          {/* Placeholders hidden until real screens are supplied */}
+          <ImagePlaceholder />
 
         </div>
       </header>
@@ -165,7 +116,7 @@ export default function SarthiAiCaseStudy() {
       {/* =========================================================
           MAIN EDITORIAL CONTENT CONTAINER
       ========================================================= */}
-      <div className="grid-container" style={styles.contentContainer}>
+      <div className="grid-container sarthi-cs-content" style={styles.contentContainer}>
 
         {/* =========================================================
             2. CONTEXT & PROBLEM
@@ -188,16 +139,8 @@ export default function SarthiAiCaseStudy() {
             </p>
           </div>
 
-          {/* [PLACEHOLDER IMAGE: before-state screenshot or diagram of old support flow] */}
-          <div style={styles.sectionMediaWrap}>
-            <ImagePlaceholder
-              label="Before-State Support Journey: Fragmented phone waitlines, email tickets, and disconnected help documentation"
-              caption="Fig 2.0 — Previous support journey mapping showing trader drop-off and support desk bottleneck during market hours."
-              aspectRatio="21/9"
-              isFullWidth={true}
-              sublabel="Process Flow Diagram / Audit (1400 × 600)"
-            />
-          </div>
+          {/* Hidden before-state placeholder until real screen is supplied */}
+          <ImagePlaceholder />
         </section>
 
 
@@ -206,11 +149,11 @@ export default function SarthiAiCaseStudy() {
         ========================================================= */}
         <section style={styles.sectionBlock}>
           <div style={styles.sectionHeaderRow}>
-            <span style={styles.sectionEyebrow}>02 / Boundaries</span>
+            <span className="mobile-label-12" style={styles.sectionEyebrow}>02 / Boundaries</span>
             <h2 style={styles.sectionHeading}>Constraints</h2>
           </div>
 
-          <div style={styles.constraintsGrid}>
+          <div className="sarthi-cs-grid" style={styles.constraintsGrid}>
             <div style={styles.constraintCard}>
               <div style={styles.constraintNumber}>01</div>
               <h3 style={styles.constraintTitle}>Fintech Compliance & SEBI Mandates</h3>
@@ -269,23 +212,8 @@ export default function SarthiAiCaseStudy() {
               </p>
             </div>
 
-            {/* [PLACEHOLDER IMAGE: process sketches / wireframe comparison, side-by-side layout] */}
-            <div style={styles.sideBySideGrid}>
-              <ImagePlaceholder
-                label="Iteration 1 vs Iteration 2: Open Text Box vs Rigid Nested Button Tree"
-                caption="Fig 3.1 — Early flow wireframes comparing prompt friction vs menu navigation bottlenecks."
-                aspectRatio="4/3"
-                isFullWidth={false}
-                sublabel="Comparative Wireframe A"
-              />
-              <ImagePlaceholder
-                label="Iteration 3: Hybrid Contextual Action-Chip Model with Smart Fallback"
-                caption="Fig 3.2 — Final wireframe architecture balancing 1-tap intent chips with natural-language parsing."
-                aspectRatio="4/3"
-                isFullWidth={false}
-                sublabel="Comparative Wireframe B"
-              />
-            </div>
+            {/* Hidden comparative wireframe placeholders until real screens are supplied */}
+            <ImagePlaceholder />
           </div>
 
           {/* Subheading: Key decision */}
@@ -410,7 +338,7 @@ export default function SarthiAiCaseStudy() {
           </div>
 
           {/* Qualitative Impact Cards */}
-          <div style={styles.impactGrid}>
+          <div className="sarthi-cs-grid" style={styles.impactGrid}>
             <div style={styles.impactCard}>
               <div style={styles.impactIconWrap}>
                 <Clock size={20} style={{ color: 'var(--state-joy)' }} />
@@ -504,11 +432,12 @@ export default function SarthiAiCaseStudy() {
 ========================================================= */
 const styles = {
   pageContainer: {
-    minHeight: '100vh',
+    minHeight: '100svh',
     background: 'var(--bg-primary)',
     color: 'var(--text-primary)',
     fontFamily: 'var(--font-family-body)',
     paddingBottom: '120px',
+    overflowWrap: 'anywhere',
   },
   headerSection: {
     paddingTop: '130px',
@@ -537,7 +466,9 @@ const styles = {
     gap: '8px',
     background: 'var(--charcoal)',
     border: '1px solid rgba(255, 255, 255, 0.16)',
-    padding: '8px 18px',
+    padding: '10px 18px',
+    minHeight: '44px',
+    minWidth: '44px',
     borderRadius: '100px',
     fontSize: '0.85rem',
     fontWeight: '600',

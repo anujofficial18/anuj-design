@@ -146,7 +146,7 @@ const styles = {
   heroSection: {
     position: 'relative',
     width: '100%',
-    minHeight: 'calc(100vh - 4vw)',
+    minHeight: 'calc(100svh - 4vw)',
     background: '#FFFFFF',
     display: 'flex',
     alignItems: 'center',

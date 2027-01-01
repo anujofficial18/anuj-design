@@ -176,6 +176,7 @@ function ProjectShowcaseCard({ project }) {
   const isIntro = step === 0;
   const activeInside = !isIntro ? project.insideScreens[step - 1] : null;
   const activeMedia = isIntro ? project.cover : activeInside;
+  const hasMedia = Boolean(activeMedia?.image);
 
   const handlePrev = () => {
     setStep((prev) => Math.max(0, prev - 1));
@@ -211,41 +212,49 @@ function ProjectShowcaseCard({ project }) {
       </div>
 
       <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* ── Left Column: Standalone Phone Mockup (no bounding box, no text) ── */}
-        <div className="flex items-center justify-center lg:col-span-5">
-          <div className="relative flex h-[360px] w-full items-center justify-center sm:h-[420px]">
-            <AnimatePresence initial={false} mode="wait">
-              <motion.img
-                key={`${project.id}-step-${step}`}
-                src={activeMedia.image}
-                alt={activeMedia.alt}
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-                initial={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, transform: 'scale(0.985)' }
-                }
-                animate={
-                  reduceMotion
-                    ? { opacity: 1 }
-                    : { opacity: 1, transform: 'scale(1)' }
-                }
-                exit={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, transform: 'scale(0.985)' }
-                }
-                transition={contentTransition}
-                className="h-full w-auto max-w-[220px] object-contain drop-shadow-[0_22px_36px_rgba(11,30,54,0.18)] sm:max-w-[240px]"
-              />
-            </AnimatePresence>
+        {/* ── Left Column: Standalone Phone Mockup when real screen media exists ── */}
+        {hasMedia && (
+          <div className="flex items-center justify-center lg:col-span-5">
+            <div className="relative flex h-[320px] w-full items-center justify-center sm:h-[420px]">
+              <AnimatePresence initial={false} mode="wait">
+                <motion.img
+                  key={`${project.id}-step-${step}`}
+                  src={activeMedia.image}
+                  alt={activeMedia.alt}
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  initial={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, transform: 'scale(0.985)' }
+                  }
+                  animate={
+                    reduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, transform: 'scale(1)' }
+                  }
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, transform: 'scale(0.985)' }
+                  }
+                  transition={contentTransition}
+                  className="h-full w-auto max-w-[220px] object-contain drop-shadow-[0_22px_36px_rgba(11,30,54,0.18)] sm:max-w-[240px]"
+                />
+              </AnimatePresence>
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* ── Right Column: Step 0 = Intro → Arrow → Steps 1..N = Inside Screens & Overview ── */}
-        <div className="flex min-h-[260px] flex-col justify-between gap-6 lg:col-span-7 lg:min-h-[300px]">
+        {/* ── Right Column: Step 0 = Intro → Arrow → Steps 1..N = Inside Overview ── */}
+        <div
+          className={`flex flex-col justify-between gap-6 ${
+            hasMedia
+              ? 'min-h-[260px] lg:col-span-7 lg:min-h-[300px]'
+              : 'min-h-[220px] lg:col-span-12 lg:min-h-[240px]'
+          }`}
+        >
           <AnimatePresence initial={false} mode="wait">
             {isIntro ? (
               <motion.div
@@ -317,7 +326,7 @@ function ProjectShowcaseCard({ project }) {
                 <h3 className="text-xl font-medium tracking-tight text-[#0B1E36] sm:text-2xl">
                   {activeInside.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#334155] sm:text-[17px]">
+                <p className="mt-2.5 text-base leading-relaxed text-[#334155] sm:text-[17px]">
                   {activeInside.overview}
                 </p>
               </motion.div>
@@ -325,22 +334,24 @@ function ProjectShowcaseCard({ project }) {
           </AnimatePresence>
 
           {/* ── Persistent Bottom Bar: Arrows + Dots on Left, Open Case Study on Right ── */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 sm:gap-4">
+            <div className="flex items-center gap-0.5 sm:gap-1">
               <button
                 type="button"
                 onClick={handlePrev}
                 disabled={isIntro}
                 aria-label={step === 1 ? 'Back to intro' : 'Previous screen'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE8F5] bg-white/85 text-[#0B1E36] backdrop-blur-sm transition-colors hover:border-[#0B1E36] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#DCE8F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+                className="group inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
               >
-                <ChevronLeft size={15} aria-hidden="true" />
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE8F5] bg-white/85 text-[#0B1E36] backdrop-blur-sm transition-colors group-hover:border-[#0B1E36] group-disabled:opacity-35 group-disabled:group-hover:border-[#DCE8F5]">
+                  <ChevronLeft size={15} aria-hidden="true" />
+                </span>
               </button>
 
               <div
                 role="tablist"
                 aria-label={`${project.leadTitle} step indicator`}
-                className="flex items-center gap-1.5"
+                className="flex items-center"
               >
                 {Array.from({ length: totalSteps }).map((_, idx) => {
                   const active = idx === step;
@@ -356,12 +367,17 @@ function ProjectShowcaseCard({ project }) {
                       aria-selected={active}
                       aria-label={label}
                       onClick={() => setStep(idx)}
-                      className={`h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36] ${
-                        active
-                          ? 'w-5 bg-[#0B1E36]'
-                          : 'w-1.5 bg-[#94A3B8]/70 hover:bg-[#475569]'
-                      }`}
-                    />
+                      className="group inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 rounded-full transition-all ${
+                          active
+                            ? 'w-5 bg-[#0B1E36]'
+                            : 'w-1.5 bg-[#94A3B8]/70 group-hover:bg-[#475569]'
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>
@@ -376,15 +392,17 @@ function ProjectShowcaseCard({ project }) {
                       ? 'Back to intro'
                       : 'Next screen'
                 }
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE8F5] bg-white/85 text-[#0B1E36] backdrop-blur-sm transition-colors hover:border-[#0B69D4] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+                className="group inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
               >
-                <ChevronRight size={15} aria-hidden="true" />
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE8F5] bg-white/85 text-[#0B1E36] backdrop-blur-sm transition-colors group-hover:border-[#0B69D4] group-hover:bg-white">
+                  <ChevronRight size={15} aria-hidden="true" />
+                </span>
               </button>
             </div>
 
             <Link
               to={project.href}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0B1E36] transition-colors hover:text-[#0B69D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm font-medium text-[#0B1E36] transition-colors hover:text-[#0B69D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
             >
               <span>Open case study</span>
               <ArrowUpRight size={15} aria-hidden="true" />

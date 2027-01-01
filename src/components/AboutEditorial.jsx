@@ -36,7 +36,7 @@ function StackedLayersIcon({ size = '0.88em' }) {
 
 export default function AboutEditorial() {
   return (
-    <section id="about" style={styles.section}>
+    <section id="about" className="about-editorial-section" style={styles.section}>
       <div style={styles.container}>
         {/* ================= HERO INTRO (Photo 1) ================= */}
         <motion.div
@@ -76,11 +76,11 @@ export default function AboutEditorial() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p style={styles.paragraph}>
+          <p className="about-paragraph" style={styles.paragraph}>
             I&apos;m a product designer with 3+ years in fintech and SaaS. I&apos;ve designed Sarthi AI for Swastika Investmart&apos;s trading terminal, along with mutual fund journeys and design systems. My computer science background helps me work closely with developers and design AI features that can actually be built.
           </p>
 
-          <p style={styles.paragraph}>
+          <p className="about-paragraph" style={styles.paragraph}>
             Currently at{' '}
             <a
               href="https://www.linkedin.com/company/pixela-ux-ui-studio/"
@@ -148,7 +148,7 @@ export default function AboutEditorial() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-[#0B69D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
+                    className="about-experience-link inline-flex min-h-[44px] items-center transition-colors hover:text-[#0B69D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1E36]"
                   >
                     {item.company}
                   </a>

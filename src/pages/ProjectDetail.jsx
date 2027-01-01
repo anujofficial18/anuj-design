@@ -88,57 +88,57 @@ export default function ProjectDetail() {
   const project = projectDetails[id] || projectDetails['zet-journey'];
 
   return (
-    <div style={styles.container}>
+    <div className="project-detail-page" style={styles.container}>
       {/* Header Banner */}
-      <div style={{ ...styles.heroBanner, background: project.gradient }}>
+      <div className="project-detail-hero" style={{ ...styles.heroBanner, background: project.gradient }}>
         <div className="grid-container" style={styles.heroInner}>
-          <button onClick={() => navigate(-1)} style={styles.backBtn}>
+          <button onClick={() => navigate(-1)} className="project-detail-back-btn" style={styles.backBtn}>
             <ArrowLeft size={16} /> Back to Projects
           </button>
           
-          <span style={styles.tag}>{project.company} · {project.category}</span>
+          <span className="mobile-label-12" style={styles.tag}>{project.company} · {project.category}</span>
           <h1 style={styles.title}>{project.title}</h1>
-          <p style={styles.subtitle}>{project.subtitle}</p>
+          <p className="mobile-body-16" style={styles.subtitle}>{project.subtitle}</p>
         </div>
       </div>
 
       {/* Content Grid */}
-      <div className="grid-container" style={styles.contentGrid}>
+      <div className="grid-container project-detail-content-grid" style={styles.contentGrid}>
         {/* Left Column: Meta */}
-        <div style={styles.metaColumn}>
+        <div className="project-detail-meta-col" style={styles.metaColumn}>
           <div style={styles.metaBox}>
-            <span style={styles.metaLabel}>Role</span>
-            <span style={styles.metaVal}>{project.role}</span>
+            <span className="mobile-label-12" style={styles.metaLabel}>Role</span>
+            <span className="mobile-body-16" style={styles.metaVal}>{project.role}</span>
           </div>
           <div style={styles.metaBox}>
-            <span style={styles.metaLabel}>Timeline</span>
-            <span style={styles.metaVal}>{project.year} ({project.type})</span>
+            <span className="mobile-label-12" style={styles.metaLabel}>Timeline</span>
+            <span className="mobile-body-16" style={styles.metaVal}>{project.year} ({project.type})</span>
           </div>
           <div style={styles.metaBox}>
-            <span style={styles.metaLabel}>Company</span>
-            <span style={styles.metaVal}>{project.company}</span>
+            <span className="mobile-label-12" style={styles.metaLabel}>Company</span>
+            <span className="mobile-body-16" style={styles.metaVal}>{project.company}</span>
           </div>
         </div>
 
         {/* Right Column: Case Study Sections */}
-        <div style={styles.textColumn}>
+        <div className="project-detail-text-column" style={styles.textColumn}>
           <div style={styles.textSection}>
             <h3 style={styles.sectionHeading}>01 / Problem & Overview</h3>
-            <p style={styles.paragraph}>{project.overview}</p>
+            <p className="mobile-body-16" style={styles.paragraph}>{project.overview}</p>
           </div>
 
           <div style={styles.textSection}>
             <h3 style={styles.sectionHeading}>02 / Design Strategy & Insights</h3>
-            <p style={styles.paragraph}>{project.insights}</p>
+            <p className="mobile-body-16" style={styles.paragraph}>{project.insights}</p>
           </div>
 
           <div style={styles.textSection}>
             <h3 style={styles.sectionHeading}>03 / Key Focus Areas</h3>
-            <div style={styles.metricsGrid}>
+            <div className="project-detail-metrics-grid" style={styles.metricsGrid}>
               {project.outcomes.map((m, idx) => (
                 <div key={idx} style={styles.metricCard}>
                   <span style={{ ...styles.metricVal, fontSize: '1.15rem' }}>{m.value}</span>
-                  <span style={styles.metricLabel}>{m.label}</span>
+                  <span className="mobile-label-12" style={styles.metricLabel}>{m.label}</span>
                 </div>
               ))}
             </div>
@@ -153,7 +153,8 @@ const styles = {
   container: {
     paddingBottom: '120px',
     background: 'var(--bg)',
-    minHeight: '100vh',
+    minHeight: '100svh',
+    overflowWrap: 'anywhere',
   },
   heroBanner: {
     padding: '140px 0 80px 0',
@@ -171,7 +172,9 @@ const styles = {
     gap: '8px',
     background: 'var(--charcoal)',
     border: '1px solid rgba(255, 255, 255, 0.16)',
-    padding: '8px 18px',
+    padding: '10px 18px',
+    minHeight: '44px',
+    minWidth: '44px',
     borderRadius: '100px',
     fontSize: '0.85rem',
     fontWeight: '600',

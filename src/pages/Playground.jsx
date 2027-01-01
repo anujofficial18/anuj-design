@@ -109,30 +109,30 @@ setGrid(Array(144).fill('#ffffff'));
 };
 
 return (
-<div style={styles.playgroundContainer}>
+<div className="playground-page" style={styles.playgroundContainer}>
 {/* Title */}
-<div style={styles.header}>
+<div className="playground-header" style={styles.header}>
 <div className="grid-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
 <span style={styles.sectionTag}>✦ Playground</span>
 <h1 style={styles.title}>Minis & <span className="serif-italic">Widgets</span></h1>
-<p style={styles.subtitle}>
+<p className="mobile-body-16" style={styles.subtitle}>
 A catalog of micro-tools designed to demonstrate state machinery, live canvas, and real-time computation in React.
 </p>
 </div>
 </div>
 
-<div className="grid-container" style={styles.widgetsGrid}>
+<div className="grid-container playground-widgets" style={styles.widgetsGrid}>
 
 {/* Widget 1: Contrast Checker */}
-<section id="contrast" style={styles.widgetCard}>
-<div style={styles.widgetHeader}>
+<section id="contrast" className="playground-card" style={styles.widgetCard}>
+<div className="playground-card-header" style={styles.widgetHeader}>
 <div>
 <h3 style={styles.widgetTitle}>01 / WCAG Contrast Checker</h3>
-<p style={styles.widgetDesc}>Validates background/foreground color ratios in real-time.</p>
+<p className="mobile-body-16" style={styles.widgetDesc}>Validates background/foreground color ratios in real-time.</p>
 </div>
 </div>
 
-<div style={styles.contrastLayout}>
+<div className="playground-contrast" style={styles.contrastLayout}>
 {/* Input Controls */}
 <div style={styles.controlPanel}>
 <div style={styles.inputGroup}>
@@ -220,11 +220,11 @@ color: contrastRatio >= 4.5 ? 'var(--accent-green)' : 'var(--accent-orange)'
 </section>
 
 {/* Widget 2: Palette Generator */}
-<section id="palette" style={styles.widgetCard}>
-<div style={styles.widgetHeader}>
+<section id="palette" className="playground-card" style={styles.widgetCard}>
+<div className="playground-card-header" style={styles.widgetHeader}>
 <div>
 <h3 style={styles.widgetTitle}>02 / HSL Swatch Palette Generator</h3>
-<p style={styles.widgetDesc}>Formulates harmonious CSS shades using HSL color dynamics.</p>
+<p className="mobile-body-16" style={styles.widgetDesc}>Formulates harmonious CSS shades using HSL color dynamics.</p>
 </div>
 <button 
 onClick={() => { setBaseHue(Math.floor(Math.random() * 360)); }}
@@ -236,7 +236,7 @@ style={styles.actionBtn}
 
 <div style={styles.paletteLayout}>
 {/* Range Sliders */}
-<div style={styles.sliderPanel}>
+<div className="playground-sliders" style={styles.sliderPanel}>
 <div style={styles.rangeGroup}>
 <div style={styles.sliderLabelRow}>
 <span>Hue ({baseHue}°)</span>
@@ -283,18 +283,19 @@ style={styles.rangeSlider}
 
 {/* Render Palette Swatches */}
 <div style={styles.swatchesPanel}>
-<div style={styles.swatchesRow}>
+<div className="playground-swatches" style={styles.swatchesRow}>
 {shades.map((shade, i) => (
-<div 
-key={i} 
+<button
+type="button"
+key={i}
 onClick={() => copyToClipboard(shade.hex)}
-style={{ ...styles.swatchCard, background: shade.hex }}
+style={{ ...styles.swatchCard, background: shade.hex, border: 'none', textAlign: 'left' }}
 >
-<span style={styles.swatchStep}>{shade.step}</span>
-<span style={styles.swatchHex}>
+<span className="mobile-label-12" style={styles.swatchStep}>{shade.step}</span>
+<span className="mobile-label-12" style={styles.swatchHex}>
 {copyStatus === shade.hex ? <Check size={12} /> : shade.hex}
 </span>
-</div>
+</button>
 ))}
 </div>
 </div>
@@ -302,18 +303,18 @@ style={{ ...styles.swatchCard, background: shade.hex }}
 </section>
 
 {/* Widget 3: Pixel Art Sketchpad */}
-<section id="sketchpad" style={styles.widgetCard}>
-<div style={styles.widgetHeader}>
+<section id="sketchpad" className="playground-card" style={styles.widgetCard}>
+<div className="playground-card-header" style={styles.widgetHeader}>
 <div>
 <h3 style={styles.widgetTitle}>03 / Pixel Art Sketchpad</h3>
-<p style={styles.widgetDesc}>An interactive 12x12 grid canvas representing cell triggers.</p>
+<p className="mobile-body-16" style={styles.widgetDesc}>An interactive 12x12 grid canvas representing cell triggers.</p>
 </div>
 <button onClick={clearSketchpad} style={styles.actionBtn}>
 <Trash2 size={14} /> Clear Canvas
 </button>
 </div>
 
-<div style={styles.sketchpadLayout}>
+<div className="playground-sketchpad" style={styles.sketchpadLayout}>
 {/* Color Palette Selector */}
 <div style={styles.sketchControls}>
 <span style={styles.controlPanelHeading}>Pick Brush Color</span>
@@ -338,7 +339,7 @@ border: activeColor === col ? '3px solid var(--text-primary)' : '1px solid var(-
 
 {/* Pixel Grid Canvas */}
 <div style={styles.gridCanvasWrapper}>
-<div style={styles.pixelGrid}>
+<div className="playground-pixel-grid" style={styles.pixelGrid}>
 {grid.map((color, index) => (
 <div
 key={index}
@@ -363,7 +364,8 @@ const styles = {
 playgroundContainer: {
 paddingBottom: '120px',
 background: 'var(--bg-primary)',
-minHeight: '100vh',
+minHeight: '100svh',
+overflowWrap: 'anywhere',
 },
 header: {
 paddingTop: '160px',
@@ -427,10 +429,13 @@ marginTop: '4px',
 actionBtn: {
 display: 'inline-flex',
 alignItems: 'center',
+justifyContent: 'center',
 gap: '6px',
 background: 'var(--bg-primary)',
 border: '1px solid var(--border-light)',
-padding: '8px 16px',
+padding: '10px 16px',
+minHeight: '44px',
+minWidth: '44px',
 borderRadius: '100px',
 fontSize: '0.8rem',
 fontWeight: '600',
@@ -474,10 +479,12 @@ background: 'none',
 },
 textInput: {
 flex: 1,
+minWidth: 0,
+minHeight: '44px',
 padding: '10px 16px',
 borderRadius: 0,
 border: '1px solid var(--border-light)',
-fontSize: '0.95rem',
+fontSize: '1rem',
 fontFamily: 'monospace',
 outline: 'none',
 },
@@ -640,11 +647,13 @@ textTransform: 'uppercase',
 },
 colorPalette: {
 display: 'flex',
+flexWrap: 'wrap',
 gap: '12px',
 },
 paletteBtn: {
-width: '40px',
-height: '40px',
+width: '44px',
+height: '44px',
+flexShrink: 0,
 borderRadius: 0,
 cursor: 'pointer',
 outline: 'none',

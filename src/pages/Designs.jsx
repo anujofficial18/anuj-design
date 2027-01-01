@@ -29,12 +29,12 @@ export default function Designs() {
       : ALL_DESIGN_SCREENS.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="min-h-screen w-full bg-white text-[#0B1E36]">
-      <div className="mx-auto w-full max-w-[1280px] px-5 pt-28 pb-20 sm:px-10 sm:pt-32 lg:px-12">
+    <main className="min-h-[100svh] w-full bg-white text-[#0B1E36]">
+      <div className="designs-page-container mx-auto w-full max-w-[1280px] px-5 pt-28 pb-20 sm:px-10 sm:pt-32 lg:px-12">
         {/* Top Back Link */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#0B1E36] transition-colors hover:border-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#0B1E36] transition-colors hover:border-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36]"
         >
           <ArrowLeft size={14} aria-hidden="true" />
           <span>Back to home</span>
@@ -46,12 +46,12 @@ export default function Designs() {
             <h1 className="text-3xl font-medium tracking-[-0.03em] text-[#0B1E36] sm:text-5xl">
               More screens I&apos;ve designed
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4B5563]">
               Dashboards, mobile flows and design system work.
             </p>
           </div>
 
-          {/* Filter Pills */}
+          {/* Filter Pills (>= 44x44px touch targets) */}
           <div
             role="tablist"
             aria-label="Filter design screens by category"
@@ -66,7 +66,7 @@ export default function Designs() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36] ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1E36] ${
                     active
                       ? 'border-[#0B1E36] bg-[#0B1E36] text-white'
                       : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#0B1E36]/40 hover:text-[#0B1E36]'
@@ -110,13 +110,13 @@ export default function Designs() {
               </div>
 
               <div className="flex items-start justify-between gap-3 p-5">
-                <div>
-                  <h2 className="text-[15px] font-medium tracking-[-0.01em] text-[#0B1E36]">
+                <div className="min-w-0">
+                  <h2 className="text-base font-medium tracking-[-0.01em] text-[#0B1E36] md:text-[15px]">
                     {screen.title}
                   </h2>
                   <p className="mt-1 text-xs text-[#6B7280]">{screen.surface}</p>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#E5EAF0] bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-medium text-[#334155]">
+                <span className="shrink-0 rounded-full border border-[#E5EAF0] bg-[#F8FAFC] px-2.5 py-0.5 text-xs font-medium text-[#334155]">
                   {screen.category}
                 </span>
               </div>
@@ -142,7 +142,7 @@ export default function Designs() {
               type="button"
               onClick={() => setSelectedScreen(null)}
               aria-label="Close preview"
-              className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#0B1E36]/80 text-white transition-colors hover:bg-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="absolute top-4 right-4 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0B1E36]/80 text-white transition-colors hover:bg-[#0B1E36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <X size={16} aria-hidden="true" />
             </button>
